@@ -291,7 +291,7 @@
                               <button id="btnActionForm" class="btn btn-primary" type="submit"><i class="fa fa-fw fa-lg fa-check-circle"></i><span id="btnText">
                                 Guardar</span> </button>&nbsp;&nbsp;&nbsp;
 
-                             <button onclick="btnActionForm();" class="btn btn-danger" type="button" data-dismiss="modal"><i class="fa fa-fw fa-lg fa-times-circle"></i><span id="btnText">
+                             <button onclick="btnActionCancelar();" class="btn btn-danger" type="button" data-dismiss="modal"><i class="fa fa-fw fa-lg fa-times-circle"></i><span id="btnText">
                                 Cerrar</span> </button>&nbsp;&nbsp;&nbsp;
                           </div>
                        </form>

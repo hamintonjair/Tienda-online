@@ -124,7 +124,7 @@ var divLoading = document.querySelector("#divLoading");
  
  }, false);
 
- function btnActionForm(){
+ function btnActionCancelar(){
     
   location.reload();
  }
