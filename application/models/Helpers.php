@@ -112,52 +112,7 @@
             }        
          
     } 
-    //email contacto
-    // public function sendEmailContacto($data,$template)
-    // {    
-    //     $empresa = $this->ConfiguracionModel->getEmpresa();
-    //     $email_remitente =  $empresa[0]->email_remitente;
-    //     $N_empresa=  $empresa[0]->empresa;    
-
-    //     $asunto = $data['asunto'];    
-    //     $usuario = $data['nombreContacto'];  
-    //     $emailDestino = $data['emailContacto'];   
-     
    
-    //    try {    
-    //         $config = array(
-    //             'protocol' => 'smtp',
-    //             'smtp_host' => 'smtp.gmail.com',
-    //             'smtp_user' => 'hamintonjair@gmail.com', //Su Correo de Gmail Aqui
-    //             'smtp_pass' => 'eorjdlcmzvzufiuw', // Su Password de Gmail aqui
-    //             'smtp_port' => '465',
-    //             'smtp_crypto' =>'ssl',
-    //             'mailtype' => 'html',
-    //             'wordwrap' => TRUE,
-    //             'charset' => 'utf-8'
-    //             );
-    //             $this->load->library('email', $config);
-    //             $this->email->set_newline("\r\n");
-
-    //             ob_start();
-    //             $this->load->view('layouts/Email/'.$template.'.php', $data);
-    //             $mensaje = ob_get_clean();
-    //             $this->email->from(  $email_remitente ,   $N_empresa);
-    //             $this->email->subject( $asunto);
-    //             $this->email->message($mensaje);
-    //             $this->email->to($emailDestino, $usuario);              
-            
-    //             if($respuesta = $this->email->send()){
-    //                 return $respuesta;
-    //             }else {
-    //              return false;
-    //             }   
-                
-    //         } catch (Exception $e) {
-    //                 return false;
-    //         }
-
-    // }
     //control de modulos de inicio de sesion ´para los roles
     public function getPermisos($idmodulo)
     {   
