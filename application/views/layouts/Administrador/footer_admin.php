@@ -583,9 +583,10 @@
             series: [{
                 name: 'Dato',
                 data: [
-                  <?php                  
+                  <?php 
+                  $dato = 0;                 
                     if($ventasMDia['total'] == 0){
-                         echo  [0].",";
+                         echo   $dato.",";
                      }else{
                         echo $ventasMDia['total'].",";
                      }        
