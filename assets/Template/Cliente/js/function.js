@@ -46,7 +46,7 @@ $('.js-addwish-detail').each(function(){
 });
 
 /*---------------------------------------------*/
-//añadir al crro de compra
+//añadir al carro de compra
 $('.js-addcart-detail').each(function(){
 	let nameProduct = $(this).parent().parent().parent().parent().find('.js-name-detail').html();
 	let base_url = 'http://localhost/Tienda-online/';
@@ -83,15 +83,17 @@ $('.js-addcart-detail').each(function(){
 				
 		            document.querySelector("#productosCarrito").innerHTML = data.htmlCarrito;                  
 		            const cants = document.querySelectorAll(".cantCarrito");
-
-				
+			
                      cants.forEach(element => {
 						element.setAttribute("data-notify",data.cantCarrito)
 					}); 
-
 					MostrarSuccess(nameProduct, "¡Se agrego al corrito!", "success");
 				} else {
-					
+					//aqui se modifico
+					const cants = document.querySelectorAll(".cantCarrito");
+					cants.forEach(element => {
+						element.setAttribute("data-notify",data.cantCarrito)
+					}); 
 					MostrarAlertaAlert("Error", data.msg, "error");
 
 				}

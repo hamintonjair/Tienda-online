@@ -1,4 +1,5 @@
 <?php 
+
 	$cantCarrito = 0;
 	if(isset($_SESSION['arrCarrito']) && count($_SESSION['arrCarrito']) > 0){ 
 		foreach($_SESSION['arrCarrito'] as $product) {
