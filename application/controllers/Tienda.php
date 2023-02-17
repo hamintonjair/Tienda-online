@@ -154,19 +154,28 @@ class Tienda extends CI_Controller {
 				$idproducto = openssl_decrypt($this->input->post('id'), METHODENCRIPT, KEY);
 				$cantidad = $this->input->post('cant');			
 				$cantidadP = $this->ProductosModel->listarP($idproducto); 
-
-				$arrCarr = $_SESSION['arrCarrito'];
-				for ($pr=0; $pr <count($arrCarr); $pr++) {  													
-					$cant =	$arrCarr[$pr]['cantidad'];		
-				}	    
-			//aqui se modifico
-			if($cant == $cantidadP[0]->stock  || $cant > $cantidadP[0]->stock || $cantidadP[0]->stock < $cantidad ){			
+                $cantTemporal = 0;
+					 if(!empty($_SESSION['arrCarrito'])){	
+						$arrCarr = $_SESSION['arrCarrito'];						
+							for ($pr=0; $pr <count($arrCarr); $pr++) {  													
 								
-				$arrResponse = array("status" => false, 
-											"msg" => 'Stock insuficiente.',
-											"cantCarrito" => $cant ,											
-										);
-			
+								$id_Producto = $arrCarr[$pr]['idproducto'];
+
+								if($id_Producto == $idproducto){
+									$cant = $arrCarr[$pr]['cantidad'];		
+								}
+								$cantTemporal += $arrCarr[$pr]['cantidad'];		
+							}	    
+					 };
+					 $Cantidad = $cantidadP + $cant;					  
+				 //aqui se modifico
+				 if( $cant >= $cantidadP[0]->stock || $cantidadP[0]->stock < $Cantidad ){			
+									 
+					 $arrResponse = array("status" => false, 
+												 "msg" => 'Stock insuficiente.',
+												 "cantCarrito" => $cantTemporal ,											
+											 );
+				 	
 			}else{
 
 				if(is_numeric($idproducto) && is_numeric($cantidad)){
