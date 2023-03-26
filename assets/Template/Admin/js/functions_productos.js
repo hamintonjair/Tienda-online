@@ -222,10 +222,12 @@ $(document).on("click", ".btnVerProducto", function(e) {
                 document.querySelector("#celCodigo").innerHTML = objProducto.codigo;
                 document.querySelector("#celNombre").innerHTML = objProducto.nombre;
                 document.querySelector("#celPrecio").innerHTML = objProducto.precio;
+                document.querySelector("#celUSD").innerHTML = objProducto.USD;
                 document.querySelector("#celStock").innerHTML = objProducto.stock;
                 document.querySelector("#celCategoria").innerHTML = objProducto.categoria;
                 document.querySelector("#celStatus").innerHTML = estadoProducto;
                 document.querySelector("#celDescripcion").innerHTML = objProducto.descripcion;
+         
 
 
                 if (objProducto.images) {
@@ -277,6 +279,7 @@ $(document).on("click", ".btnEditProducto", function(e) {
                 document.querySelector("#txtStock").value = objProducto.stock;
                 document.querySelector("#listCategoria").value = objProducto.categoriaid;
                 document.querySelector("#listStatus").value = objProducto.status;
+                document.querySelector("#USD").value = objProducto.USD;
                 tinymce.activeEditor.setContent(objProducto.descripcion);
                 $('#listCategoria').selectpicker('render');
                 $('#listStatus').selectpicker('render');

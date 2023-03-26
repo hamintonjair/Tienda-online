@@ -280,6 +280,10 @@
                 <td id="celPrecio"></td>
               </tr>
               <tr>
+                <td>USD:</td>
+                <td id="celUSD"></td>
+              </tr>
+              <tr>
                 <td>Stock:</td>
                 <td id="celStock"></td>
               </tr>
@@ -294,7 +298,7 @@
               <tr>
                 <td>Descripción:</td>
                 <td id="celDescripcion"></td>
-              </tr>
+              </tr>             
               <tr >
                 <td>Foto de referencia:</td>
                 <td id="celFotos"></td>

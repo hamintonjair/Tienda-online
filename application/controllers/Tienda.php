@@ -167,9 +167,9 @@ class Tienda extends CI_Controller {
 								$cantTemporal += $arrCarr[$pr]['cantidad'];		
 							}	    
 					 };
-					 $Cantidad = $cantidadP + $cant;					  
+					 $Cantidad = $cantidad + $cant;					  
 				 //aqui se modifico
-				 if( $cant >= $cantidadP[0]->stock || $cantidadP[0]->stock < $Cantidad ){			
+				 if( $cant >= $cantidadP[0]->stock || $cantidadP[0]->stock < $cantidad || $cantidadP[0]->stock < $Cantidad ){			
 									 
 					 $arrResponse = array("status" => false, 
 												 "msg" => 'Stock insuficiente.',
@@ -537,12 +537,27 @@ class Tienda extends CI_Controller {
 					$this->Helpers->sendEmailPedido($dataEmailOrden,	$infoOrden ,"email_notificacion_orden");
 
 					$orden = openssl_encrypt($idPedido, METHODENCRIPT, KEY);
-					$transaccion = openssl_encrypt($idtransaccionpaypal, METHODENCRIPT, KEY);
-					$arrResponse = array("status" => true, 
-											"orden" => $orden, 
-											"transaccion" =>$transaccion,
-											"msg" => 'Pedido realizado'
-											);
+					if($idtransaccionpaypal == NULL){
+						$transaccion = openssl_encrypt(0, METHODENCRIPT, KEY);
+						$arrResponse = array("status" => true, 
+												"orden" => $orden, 
+												"transaccion" =>$transaccion,
+												"msg" => 'Pedido realizado'
+												);
+
+					}else{
+						$transaccion = openssl_encrypt($idtransaccionpaypal, METHODENCRIPT, KEY);
+						$arrResponse = array("status" => true, 
+												"orden" => $orden, 
+												"transaccion" =>$transaccion,
+												"msg" => 'Pedido realizado'
+												);
+
+					}
+					$resultPerdido = array(
+						'productos' =>$_SESSION['arrCarrito'],
+					  );	
+				    $this->TclienteModel->disminuirCant($resultPerdido );
 
 					$_SESSION['dataorden'] = $arrResponse;
 					unset($_SESSION['arrCarrito']);
@@ -599,7 +614,11 @@ class Tienda extends CI_Controller {
 
 									$arrResponse = array("status" => true, "orden" => $orden, "transaccion" =>$transaccion,"msg" => 'Pedido realizado'
 							       	);											
-								
+									 $resultPerdido = array(
+														
+										'productos' =>$_SESSION['arrCarrito'],
+									  );	
+									$this->TclienteModel->disminuirCant($resultPerdido );
 									$_SESSION['dataorden'] = $arrResponse;
 									unset($_SESSION['arrCarrito']);
 									// session_regenerate_id(true);	

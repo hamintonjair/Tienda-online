@@ -59,7 +59,7 @@ class Productos extends CI_Controller {
             $stock = intval($this->input->post("txtStock"));
             $status = intval($this->input->post("listStatus"));
             $usd = $this->input->post("USD");	           
-            $USD  = substr(  $precio / $usd, 0,5);
+           
    
             $respuesta = $this->ProductosModel->ValidarProductos($nombre);  
             $respuestaCodigo = $this->ProductosModel->ValidarCodigo($codigo);  
@@ -75,7 +75,7 @@ class Productos extends CI_Controller {
                      $resultado = (array('status'=>false,'msg' =>'¡Atención! ya existe un producto con este Nombre o Código Ingresado..'));	
 
                   }else if( $respuesta != 1 &&  $respuestaCodigo != 1 ){
-
+                     $USD  = substr(  $precio / $usd, 0,5);
                      if($_SESSION['permisosMod']->w) {
                         $respuesta = $this->ProductosModel->InsertProducto($nombre,
                                                                            $descripcion,                         $codigo,                                 
@@ -105,7 +105,7 @@ class Productos extends CI_Controller {
                                                                            $stock,  
                                                                            $ruta,                                
                                                                            $status,
-                                                                           $USD 
+                                                                           $usd 
                                                                         ); 
 
                                                              
