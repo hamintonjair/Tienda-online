@@ -107,7 +107,7 @@ class Login extends CI_Controller {
             
               $dataUsuario = array(
                 'nombreUsuario' => $nombreUsuario,
-                'email'         =>$strEmail,
+                'emailC'         =>$strEmail,
                 'asunto'        =>'Recuperar cuenta',
                 'url_recovery'  =>$url_recovery,
                 'empresa'       =>'Tienda Virtual',

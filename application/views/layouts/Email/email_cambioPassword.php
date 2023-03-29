@@ -100,7 +100,7 @@
 					<div class="x_sgwrap">
 						<p>Hola <?= $nombreUsuario; ?></p>
 					</div>
-					<p>Solicitud de acceso para el usuario: <strong><?= $email; ?></strong></p>
+					<p>Solicitud de acceso para el usuario: <strong><?= $emailC; ?></strong></p>
 				   <p>Has solicitado los datos de tu usuario, accede al enlace de abajo para confirmar tu contraseña.</p>				
 					<p class="x_text_white">
 					<a href="<?= $url_recovery; ?>" target="_blank" class="x_button_link x_link_blue">Confirmar datos</a>
@@ -108,7 +108,7 @@
 					<br>
 					<p>Si no te funciona el botón puedes copiar y pegar la siguiente dirección en tu navegador.</p>
 					<span><?= $url_recovery; ?></span>
-					<p class="x_title_gray"><a href="<?= WEB_EMPRESA ; ?>" target="_blanck"><?=  WEB_EMPRESA ; ?></a></p>
+					<p class="x_title_gray"><a href="<?=  $web_empresa; ?>" target="_blanck"><?=   $web_empresa ; ?></a></p>
 				</td>
 			</tr>
 		</tbody>

@@ -183,7 +183,9 @@ $carrito = "http://localhost/tienda-online/index.php/carrito";
 $pago =    "http://localhost/tienda-online/index.php/carrito/procesarpago";
 
 ?>
-
+<div class="gtranslate_wrapper"></div>
+<script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"wrapper_selector":".gtranslate_wrapper","flag_style":"3d","alt_flags":{"es":"colombia"}}</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
 	<!-- Header -->
 	<header>	
 		<!-- Header desktop -->
