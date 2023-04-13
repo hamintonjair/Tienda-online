@@ -41,10 +41,13 @@ class TclienteModel extends CI_Model
     }
     //insertar pedido
 
-    public function insertPedido( $idtransaccionpaypal, $datospaypal, $personaid, $costo_evioU, $costo_envioP,  $monto, $tipopagoid,  $direccionenvio, $status, 	$montoUSD ) {
+    public function insertPedido( $idtransaccionpaypal, $datospaypal, $idtransaccionMercadopago, $datosMercadopago, 
+    $personaid, $costo_evioU, $costo_envioP,  $monto, $tipopagoid,  $direccionenvio, $status, 	$montoUSD ) {
         $datos = array(
             'idtransaccionpaypal' =>  $idtransaccionpaypal,
             'datospaypal'         =>  $datospaypal,
+			'idtransaccionMercadopago' =>  $idtransaccionMercadopago,
+            'datosMercadopago'         =>  $datosMercadopago,
             'personaid'           =>  $personaid,
             'costo_envio'         =>  $costo_evioU,
             'costo_envioP'        =>  $costo_envioP,
@@ -62,8 +65,8 @@ class TclienteModel extends CI_Model
             $this->db->select( 'idpedido' );
             $this->db->from( 'pedido' );
 
-            $this->db->where( 'idtransaccionpaypal', $idtransaccionpaypal );
-
+            $this->db->where('idtransaccionpaypal', $idtransaccionpaypal );
+            $this->db->where('idtransaccionMercadopago', $idtransaccionMercadopago); 
             $resultado = $this->db->get();
 
             if ( $resultado->num_rows() > 0 )
@@ -96,7 +99,7 @@ class TclienteModel extends CI_Model
     public function getPedido( $idpedido ) {
 
         $request = array();
-        $this->db->select( "p.idpedido, p.referenciacobro, p.idtransaccionpaypal,p.personaid,p.fecha,
+        $this->db->select( "p.idpedido, p.referenciacobro, p.idtransaccionpaypal, p.idtransaccionMercadopago,p.personaid,p.fecha,
       p.costo_envio,p.costo_envioP, p.monto, p.tipopagoid, t.tipopago, p.direccion_envio, p.status,p.USD " );
         $this->db->from( 'pedido p' );
         $this->db->join( 'tipopago t', 'p.tipopagoid = t.idtipopago' );

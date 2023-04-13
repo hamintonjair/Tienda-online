@@ -14,7 +14,7 @@
   //listar pedidos
    public function selectPedidos( $idpersona = null){
  
-    $this->db->select("p.idpedido, p.referenciacobro,p.idtransaccionpaypal, DATE_FORMAT(p.fecha, '%d/%m/%Y') as fecha, p.monto,
+    $this->db->select("p.idpedido, p.referenciacobro,p.idtransaccionpaypal,p.idtransaccionMercadopago, DATE_FORMAT(p.fecha, '%d/%m/%Y') as fecha, p.monto,
     tp.tipopago,tp.idtipopago, p.status,p.USD ");
     $this->db->from("pedido p ");
     $this->db->join("tipopago tp", "p.tipopagoid = tp.idtipopago"); 
@@ -34,7 +34,7 @@
          $busqueda =  $this->db->where(" p.personaid ", $idpersona); 
       }
       $request = array();
-      $this->db->select("p.idpedido, p.referenciacobro,p.idtransaccionpaypal, p.personaid, DATE_FORMAT(p.fecha, '%d/%m/%Y') as fecha,  
+      $this->db->select("p.idpedido, p.referenciacobro,p.idtransaccionpaypal,p.idtransaccionMercadopago, p.personaid, DATE_FORMAT(p.fecha, '%d/%m/%Y') as fecha,  
       p.costo_envio, p.costo_envioP, p.monto,  p.tipopagoid,  t.tipopago,  p.direccion_envio, p.status,p.USD ");
       $this->db->from("pedido p ");
       $this->db->join("tipopago t", "p.tipopagoid = t.idtipopago");  

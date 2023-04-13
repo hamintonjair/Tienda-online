@@ -201,12 +201,12 @@ class Tienda extends CI_Controller {
 											'imagen' => $images,
 											'USD'    => $USD
 					];					
-					// di ya existe la variable de session no agrega el mismo producto solo la cantidad
+				    	// di ya existe la variable de session no agrega el mismo producto solo la cantidad
 						if(isset($_SESSION['arrCarrito'])){
 						
 							$on = true;
 							$arrCarrito = $_SESSION['arrCarrito'];
-						//condicional para añadir la cantidad al producto si le damos añadir varias veces
+		     				//condicional para añadir la cantidad al producto si le damos añadir varias veces
 							for ($pr=0; $pr <count($arrCarrito); $pr++) {   
 								
 								if($arrCarrito[$pr]['idproducto'] == $idproducto){
@@ -473,14 +473,17 @@ class Tienda extends CI_Controller {
 	}
 	//procesar ventas
 	public function procesarVenta(){
-
+		
 		$empresa = $this->ConfiguracionModel->getEmpresa();
 		$costo_evioU =  $empresa[0]->costo_evio;
 		$costo_evioP =  $empresa[0]->costo_envioP;
 		$email_pedido =  $empresa[0]->email_pedido;
 		if($this->input->is_ajax_request()){
+		
 			$idtransaccionpaypal = NULL;
 			$datospaypal = NULL;
+			$idtransaccionMercadopago = NULL;
+			$datosMercadopago = NULL;
 			$personaid = $_SESSION['idUser'];
 			$monto = 0;
 			$montoUSD = 0;
@@ -491,7 +494,7 @@ class Tienda extends CI_Controller {
 			$subtotal2 = 0;
 			$costo_envioU = $costo_evioU;
 			$costo_envioP = $costo_evioP;
-         
+            
 			if(!empty($_SESSION['arrCarrito'])){
 				foreach ($_SESSION['arrCarrito'] as $pro) {
 					$subtotal += $pro['cantidad'] * $pro['precio']; 
@@ -503,8 +506,10 @@ class Tienda extends CI_Controller {
 				//Pago contra entrega
 				if(empty($this->input->post("datapay"))){
                 //Crear pedido
-				$request_pedido = $this->TclienteModel->insertPedido($idtransaccionpaypal, 
-														$datospaypal, 
+			    	$request_pedido = $this->TclienteModel->insertPedido($idtransaccionpaypal, 
+														$datospaypal,
+														$idtransaccionMercadopago,
+														$datosMercadopago, 
 														$personaid,
 														$costo_envioU,
 														$costo_envioP, 
@@ -534,10 +539,10 @@ class Tienda extends CI_Controller {
 											'emailCopia' =>	$email_pedido,
 								 			);					
 							
-					$this->Helpers->sendEmailPedido($dataEmailOrden,	$infoOrden ,"email_notificacion_orden");
+					$this->Helpers->sendEmailPedido($dataEmailOrden, $infoOrden ,"email_notificacion_orden");
 
 					$orden = openssl_encrypt($idPedido, METHODENCRIPT, KEY);
-					if($idtransaccionpaypal == NULL){
+					
 						$transaccion = openssl_encrypt(0, METHODENCRIPT, KEY);
 						$arrResponse = array("status" => true, 
 												"orden" => $orden, 
@@ -545,15 +550,6 @@ class Tienda extends CI_Controller {
 												"msg" => 'Pedido realizado'
 												);
 
-					}else{
-						$transaccion = openssl_encrypt($idtransaccionpaypal, METHODENCRIPT, KEY);
-						$arrResponse = array("status" => true, 
-												"orden" => $orden, 
-												"transaccion" =>$transaccion,
-												"msg" => 'Pedido realizado'
-												);
-
-					}
 					$resultPerdido = array(
 						'productos' =>$_SESSION['arrCarrito'],
 					  );	
@@ -578,8 +574,11 @@ class Tienda extends CI_Controller {
 									$status = "Completo";
 								}
 								//Crear pedido
-								$request_pedido = $this->TclienteModel->insertPedido(                                                   					                                                                        $idtransaccionpaypal, 
+								$request_pedido = $this->TclienteModel->insertPedido(
+									                                                $idtransaccionpaypal, 
 																					$datospaypal, 
+																					$idtransaccionMercadopago,
+																					$datosMercadopago, 
 																					$personaid,
 																					$costo_envioU,
 																					$costo_envioP, 
@@ -639,20 +638,23 @@ class Tienda extends CI_Controller {
 				$arrResponse = array("status" => false, "msg" => 'No es posible procesar el pedido.');
 			}
 
+		
 		}else{
 			$arrResponse = array("status" => false, "msg" => 'No es posible procesar el pedido.');
 		}
+	
          echo json_encode($arrResponse,JSON_UNESCAPED_UNICODE);
 		
 		 die();
 		
-	}
+	   }
 	//confirmar pedidos
 	public function confirmarpedido(){
 
 		if(empty(($_SESSION['dataorden']))){
 			echo '<script>window.location.href="http://localhost/Tienda-online/"</script>';
 		}else{
+		
 			    $dataorden = $_SESSION['dataorden'];			
 			    $idpedido = openssl_decrypt($dataorden['orden'], METHODENCRIPT, KEY);
 		        $transaccion = openssl_decrypt($dataorden['transaccion'], METHODENCRIPT, KEY);					
@@ -660,8 +662,9 @@ class Tienda extends CI_Controller {
 				$data = array(
 					 'idpedido'    => openssl_decrypt($dataorden['orden'], METHODENCRIPT, KEY),
 					 'transaccion' => openssl_decrypt($dataorden['transaccion'], METHODENCRIPT, KEY),	
+		
+				);
 			
-				);		
 			$this->load->view('layouts/Principal/header');
 			$this->load->view('layouts/Principal/Carrito/modalCarrito');			
 			$this->load->view('layouts/Principal/ConfirmarPedidos/confirmarPedido',$data );
@@ -792,5 +795,129 @@ class Tienda extends CI_Controller {
 		die();
 	}
 
+	//almacenar direccion para pago con mercadopago
+	public function direccion(){
+
+		$_SESSION['direccion'] = $this->input->post('dir');
+		$_SESSION['ciudad'] = $this->input->post('ciudad');
+	}
+	//capturar datos mercadopago
+	public function ProcesarVenta_mercadoPago(){
+
+		$empresa = $this->ConfiguracionModel->getEmpresa();
+		$costo_evioU =  $empresa[0]->costo_evio;
+		$costo_evioP =  $empresa[0]->costo_envioP;
+		$email_pedido =  $empresa[0]->email_pedido;
+			
+			$idtransaccionpaypal = NULL;
+			$datospaypal = NULL;
+			$idtransaccionMercadopago = NULL;
+			$datosMercadopago = NULL;
+			$personaid = $_SESSION['idUser'];
+			$monto = 0;
+			$montoUSD = 0;
+			$tipopagoid = intval($this->Helpers->strClean(3));
+			$direccionenvio = $this->Helpers->strClean($_SESSION['direccion']).', '.$this->Helpers->strClean($_SESSION['ciudad']);
+			$subtotal = 0;
+			$subtotal2 = 0;
+			$costo_envioU = $costo_evioU;
+			$costo_envioP = $costo_evioP;
+		
+			if(!empty($_SESSION['arrCarrito'])){
+				foreach ($_SESSION['arrCarrito'] as $pro) {
+					$subtotal += $pro['cantidad'] * $pro['precio']; 
+					$subtotal2 += $pro['cantidad'] * $pro['USD']; 
+				}
+				
+				$monto = $subtotal + $costo_envioP;
+				$montoUSD = $subtotal2 + $costo_evioU;
+				//Pago con mercadopago
+				
+				$collection_id =  $_GET['collection_id'];
+				$collection_status = $_GET['collection_status'];
+				$payment = $_GET['payment_id'];
+				$status = $_GET['status'];
+				$payment_type =$_GET['payment_type'];
+				$order_id = $_GET['merchant_order_id'];
+				$preference_id = $_GET['preference_id'];
+				$site_id = $_GET['site_id'];
+				$processing_mode = $_GET['processing_mode'];
+				$merchant_account_id = $_GET['merchant_account_id'];
+			
+				$datosMercadopago = $collection_id."&".$collection_status."&".$payment."&".$status."&".$payment_type.
+				"&".$order_id."&".$preference_id."&".$site_id."&".$processing_mode."&".$merchant_account_id;
+			
+					if($status == "approved"){
+							//Crear pedido
+							$status = "Aprobado";
+							$request_pedido = $this->TclienteModel->insertPedido( 
+								                                                $idtransaccionpaypal, 
+																				$datospaypal, 	                                                                      
+																				$payment,
+																				$datosMercadopago, 
+																				$personaid,
+																				$costo_envioU,
+																				$costo_envioP, 
+																				$monto, 
+																				$tipopagoid,
+																				$direccionenvio, 
+																				$status,
+																				$montoUSD);
+
+																		
+							if(!empty($request_pedido)){
+							
+								$idPedido = $request_pedido->idpedido;									
+								//Insertamos detalle
+								foreach ($_SESSION['arrCarrito'] as $producto) {
+									$productoid = $producto['idproducto'];
+									$precio = $producto['precio'];	
+									$USD = $producto['USD'];								
+									$cantidad = $producto['cantidad'];
+								
+								
+									$this->TclienteModel->insertDetalle($idPedido,$productoid,$precio,$USD,$cantidad );
+								}
+								$infoOrden = $this->TclienteModel->getPedido($idPedido);
+								$dataEmailOrden = array('asunto' => "Se ha creado la orden No.".$idPedido,
+														'email' => $_SESSION['userData']->email_user, 
+														'emailCopia' => $email_pedido,
+														);
+	
+												
+								$this->Helpers->sendEmailPedido($dataEmailOrden, $infoOrden ,"email_notificacion_orden");
+
+								$orden = openssl_encrypt($idPedido, METHODENCRIPT, KEY);
+								$transaccion = openssl_encrypt($payment, METHODENCRIPT, KEY);
+							
+								$arrResponse = array("status" => true, "orden" => $orden, "transaccion" =>$transaccion,"msg" => 'Pedido realizado'
+								);
+																
+								$resultPerdido = array(
+													
+									'productos' =>$_SESSION['arrCarrito'],
+								);	
+							
+								$this->TclienteModel->disminuirCant($resultPerdido );
+								$_SESSION['dataorden'] = $arrResponse;
+								unset($_SESSION['arrCarrito']);
+								// session_regenerate_id(true);	
+								ob_start();	
+							
+								$this->confirmarpedido();
+				
+							}
+						
+					}
+				
+			}
+		
+	}
+	public function proceso_fallido(){
+		$this->load->view('layouts/Principal/header');
+		$this->load->view('layouts/Principal/Carrito/modalCarrito');			
+		$this->load->view('layouts/Principal/ConfirmarPedidos/fallo');
+		$this->load->view('layouts/Principal/footer');
+	}
 
 }

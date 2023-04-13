@@ -58,7 +58,9 @@ class Configuracion extends CI_Controller {
 				$Linkedin =$this->Helpers->strClean($this->input->post("Linkedin"));
 				$Twitter = $this->Helpers->strClean($this->input->post("Twitter"));				 
 				$idClientePaypal =$this->Helpers->strClean($this->input->post("idClientePaypal"));
-				$SecretPaypal =$this->Helpers->strClean($this->input->post("SecretPaypal"));				
+				$SecretPaypal =$this->Helpers->strClean($this->input->post("SecretPaypal"));
+				$PublicKey =$this->Helpers->strClean($this->input->post("PublicKey"));
+				$AccessToken =$this->Helpers->strClean($this->input->post("AccessToken"));				
 								
 				$Logo = $this->input->post("Logo");
 				$descripcion = $this->input->post("txtDescripcion");
@@ -100,6 +102,8 @@ class Configuracion extends CI_Controller {
 															$Twitter,														
 															$idClientePaypal, 
 															$SecretPaypal,
+															$PublicKey,
+															$AccessToken,
 															$imgPortada );
 		 
                

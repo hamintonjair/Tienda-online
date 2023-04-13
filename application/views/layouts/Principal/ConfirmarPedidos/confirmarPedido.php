@@ -2,9 +2,10 @@
 <div class="jumbotron text-center">
   <h1 class="display-4">¡Gracias por tu compra!</h1>
   <p class="lead">Tu pedido fue procesado con éxito.</p>
+
   <p>No. Orden: <strong> <?= $idpedido; ?> </strong></p>
   	<?php 
-   
+
   		if(!empty($transaccion)){
     ?>
     <p>Transacción: <strong> <?= $transaccion; ?> </strong></p>

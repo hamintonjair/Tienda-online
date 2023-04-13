@@ -82,12 +82,13 @@
                 foreach($ordenes as $orde) {                                
      
                  $transaccion = $orde->idtransaccionpaypal != "" ? 
-                                $orde->idtransaccionpaypal : 
+                                $orde->idtransaccionpaypal :                             
                                 $orde->referenciacobro;
-                                        
-                
-                if($transaccion == null){
+
+                if("Efectivo" == $orde->tipopago){
                   $transacciones = 0;
+                }else if("Mercadopago" == $orde->tipopago){
+                     $transacciones = $orde->idtransaccionMercadopago;
                 }else{
                   $transacciones =  $transaccion;
                 }?>

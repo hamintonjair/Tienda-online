@@ -41,10 +41,13 @@
                                <?php
                          foreach($pedidos as $p)
                          {                    
-                        
+                            $transaccion = 0;
                             $p->transaccion = $p->referenciacobro;
-                            if($p->idtransaccionpaypal != ""){
-                              $p->transaccion = $p->idtransaccionpaypal;
+                            if($p->idtipopago == 1){
+                              $transaccion = $p->idtransaccionpaypal;
+                           
+                            }else if($p->idtipopago == 3){
+                                $transaccion = $p->idtransaccionMercadopago;
                             }
 
                             $precio =  $this->Helpers->formatMoney($p->monto); 
@@ -53,7 +56,7 @@
                               echo '
                                 <tr>
                                   <td>'.$p->idpedido.'</dt>
-                                  <td>'.$p->idtransaccionpaypal.'</dt>
+                                  <td>'.$transaccion.'</dt>
                                   <td>'.$p->fecha.'</dt>
                                   <td>'.$montofinal.'</dt>
                                   <td>'.$p->tipopago.'</dt>    

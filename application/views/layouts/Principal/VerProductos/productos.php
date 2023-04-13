@@ -180,7 +180,7 @@
 				
 						<div class="block2">
 							<div class="block2-pic hov-img0">
-							<img src="<?= $portada ?>"  height="350" alt="<?= $productosRandow[$p]->nombre ?>">
+							<img src="<?= $portada ?>"  height="250" alt="<?= $productosRandow[$p]->nombre ?>">
 
 							<a href="<?php echo base_url().'tienda/productosView/'.$productosRandow[$p]->idproducto.'/'.$ruta; ?>" class="block2-btn flex-c-m stext-103 cl2 size-102 bg0 bor2 hov-btn1 p-lr-15 trans-04">
 									Ver producto

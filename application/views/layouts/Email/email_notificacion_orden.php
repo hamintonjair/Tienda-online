@@ -71,7 +71,10 @@
 							 ?>
                             Método Pago: <?= $orden[0]->tipopago ?> <br>
                             Transacción: <?= $orden[0]->idtransaccionpaypal ?>
-                        <?php }else{ ?>
+                        <?php }else if($orden[0]->tipopagoid == 3){ ?>
+                        	Método Pago: <?= $orden[0]->tipopago ?> <br>
+							Transacción: <?= $orden[0]->idtransaccionMercadopago ?>
+							<?php }else{ ?>
                         	Método Pago: Pago contra entrega <br>
 							Tipo Pago: <?= $orden[0]->tipopago ?>
                         <?php } ?>

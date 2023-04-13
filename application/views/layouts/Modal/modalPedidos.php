@@ -41,7 +41,7 @@
                                     echo $orden->idtransaccionpaypal;
                                 }else{
                             ?>
-                            <input type="text" name="txtTransaccion" id="txtTransaccion" class="form-control" value="<?= $orden->referenciacobro ?>" required="">
+                            <input type="text" name="txtTransaccion" id="txtTransaccion" class="form-control" value="<?= $orden->idtransaccionMercadopago ?>" required="">
                                 <?php } ?>
                           </td>
                       </tr>
@@ -57,7 +57,7 @@
                                   <?php 
                                     for ($i=0; $i < count($tipospago) ; $i++) {
                                         $selected = "";
-                                        if( $tipospago[$i]->idtipopago == $orde->tipopagoid){
+                                        if( $tipospago[$i]->idtipopago == $orden->tipopagoid){
                                             $selected = " selected ";
                                         }
                                    ?>

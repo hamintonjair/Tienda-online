@@ -82,10 +82,16 @@ var divLoading = document.querySelector("#divLoading");
             var costo_envioP      = $('#costo_envioP').val();         
             var Facebook        = $('#Facebook').val();                     
             var idClientePaypal = $('#idClientePaypal').val();           
-            var SecretPaypal    = $('#SecretPaypal').val();         
+            var SecretPaypal    = $('#SecretPaypal').val();   
+            var PublicKey = $('#PublicKey').val();           
+            var AccessToken    = $('#AccessToken').val();         
            
   
-            if(Nombre == '' || Direccion == '' || Telefono == '' || Whatsapp == '' || EmailEmpresa == '' || EmailPedido == '' || EmailSucripcion == '' || EmailContacto == '' || EmailRemitente == '' || Remitente == '' || Descripcion == '' || NombreTienda == '' || CostoEnvio == '' || costo_envioP == '' || Facebook == '' || idClientePaypal == '' || SecretPaypal == '')
+            if(Nombre == '' || Direccion == '' || Telefono == '' || Whatsapp == '' || EmailEmpresa == '' 
+            || EmailPedido == '' || EmailSucripcion == '' || EmailContacto == '' || EmailRemitente == ''
+             || Remitente == '' || Descripcion == '' || NombreTienda == '' || CostoEnvio == '' 
+             || costo_envioP == '' || Facebook == '' || idClientePaypal == '' || SecretPaypal == '' || PublicKey == ''
+             || AccessToken == '')
             {
               alertError("Error", "Todos los campos son obligatorios.", "error");
                 return false;

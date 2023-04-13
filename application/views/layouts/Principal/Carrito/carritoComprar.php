@@ -76,10 +76,12 @@ if(isset($_SESSION['arrCarrito']) and count($_SESSION['arrCarrito']) > 0){
 						</div>						
 					</div>
 				</div>
+				
 				<?php  
 					$this->load->model("ConfiguracionModel");
 					$empresa = $this->ConfiguracionModel->getEmpresa();
 					$costo_evio =  $empresa[0]->costo_evio;	
+					$costo_envioP =  $empresa[0]->costo_envioP;	
 					?>
 				<div class="col-sm-10 col-lg-7 col-xl-5 m-lr-auto m-b-50">
 					<div class="bor10 p-lr-40 p-t-30 p-b-40 m-l-63 m-r-40 m-lr-0-xl p-lr-15-sm">
@@ -125,6 +127,9 @@ if(isset($_SESSION['arrCarrito']) and count($_SESSION['arrCarrito']) > 0){
 							<div class="size-209 p-t-1">
 								<span id="totalCompra" class="mtext-110 cl2">									
 									<?= CURRENCY.formatMoney($subtotal2 + $costo_evio ); ?>								
+								</span>	
+								<span id="totalCompra" class="mtext-110 cl2">									
+									<?= SMONEY.formatMoney($subtotal + $costo_envioP ); ?>								
 								</span>								
 							</div>
 						</div>

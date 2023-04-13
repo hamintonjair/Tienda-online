@@ -18,7 +18,10 @@
 		return $request;
 	}
    	//update datos del configuracion
-	public function updateConfiguracion($idConfiguracion, $Nombre, $Direccion, $Teléfono,  $Whatsapp, $EmailEmpresa,  $EmailPedido,       $EmailSucripcion, $EmailContacto, $EmailRemitente, $Remitente, $PaginaWeb, $Descripcion, $NombreTienda, $CostoEnvio,$costo_envioP,       $Facebook, $Instagram, $Linkedin,  $Twitter,  $idClientePaypal, $SecretPaypal,$imgPortada )
+	public function updateConfiguracion($idConfiguracion, $Nombre, $Direccion, $Teléfono,  $Whatsapp, $EmailEmpresa, 
+	 $EmailPedido, $EmailSucripcion, $EmailContacto, $EmailRemitente, $Remitente, $PaginaWeb, $Descripcion, 
+	 $NombreTienda, $CostoEnvio,$costo_envioP, $Facebook, $Instagram, $Linkedin,  $Twitter,  $idClientePaypal,
+	  $SecretPaypal, $keyMercadopago, $tokenMercadopago,$imgPortada )
 	{
 		
 			$this->db->where('id', $idConfiguracion);
@@ -39,6 +42,8 @@
 			$this->db->SET('costo_envioP',"");
 			$this->db->SET('idcliente_paypal',"");
 			$this->db->SET('secret_paypal',"");
+			$this->db->SET('Public_Key_mercadopago',"");
+			$this->db->SET('Access_Token_mercadopago',"");
 			$this->db->SET('facebook',"");
             $this->db->SET('instagram',"");
 			$this->db->SET('linkedin',"");
@@ -63,6 +68,8 @@
 					"costo_envioP"      => $costo_envioP,
 					"idcliente_paypal"  => $idClientePaypal,
 					"secret_paypal"   => $SecretPaypal,			
+					"Public_Key_mercadopago"  => $keyMercadopago,
+					"Access_Token_mercadopago"   => $tokenMercadopago,			
 					"facebook"        => $Facebook,    
 					"instagram"       => $Instagram,
 					"linkedin"        => $Linkedin,			
@@ -89,7 +96,9 @@
 				"costo_evio"      => $CostoEnvio,
 				"costo_envioP"      => $costo_envioP,
 				"idcliente_paypal"  => $idClientePaypal,
-				"secret_paypal"   => $SecretPaypal,			
+				"secret_paypal"   => $SecretPaypal,	
+				"Public_Key_mercadopago"  => $keyMercadopago,
+				"Access_Token_mercadopago"   => $tokenMercadopago,				
 				"facebook"        => $Facebook,    
                 "instagram"       => $Instagram,
 				"linkedin"        => $Linkedin,			

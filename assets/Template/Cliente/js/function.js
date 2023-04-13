@@ -207,19 +207,46 @@ if(document.querySelector("#formRegister")){
 //metodo de pago
 if(document.querySelector(".methodpago")){
 
+	let base_url = 'http://localhost/Tienda-online/';
 	let optmetodo = document.querySelectorAll(".methodpago");
     optmetodo.forEach(function(optmetodo) {
+		document.querySelector("#divMP").classList.add("notblock");
         optmetodo.addEventListener('click', function(){
-        	if(this.value == "Paypal"){
+			if(this.value == "Paypal"){
         		document.querySelector("#divpaypal").classList.remove("notblock");
         		document.querySelector("#divtipopago").classList.add("notblock");
-        	}else{
+				document.querySelector("#divMP").classList.add("notblock");
+        	}else if(this.value == "Mp"){
+				document.querySelector("#divMP").classList.remove("notblock");
+        		document.querySelector("#divtipopago").classList.add("notblock");
+				document.querySelector("#divpaypal").classList.add("notblock");
+
+				let dir = document.querySelector("#txtDireccion").value;
+				let ciudad = document.querySelector("#txtCiudad").value;
+				let formData = new FormData();
+				formData.append('dir',dir);
+				formData.append('ciudad',ciudad);
+		
+				$.ajax({
+					type: 'POST',
+					url: base_url + 'Tienda/direccion',
+					dataType: "json",
+					data: formData,
+					contentType: false,
+					processData: false,
+					async: false,
+					success: function(data){
+						
+					}});
+			}else{
+				document.querySelector("#divtipopago").classList.remove("notblock");
         		document.querySelector("#divpaypal").classList.add("notblock");
-        		document.querySelector("#divtipopago").classList.remove("notblock");
+				document.querySelector("#divMP").classList.add("notblock");
         	}
         });
     });
 }
+
 //eliminar productos del carrito modal
 function fntdelItem(element){
 	//Option 1 = Modal

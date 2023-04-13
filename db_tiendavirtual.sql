@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 14-01-2023 a las 22:20:14
--- Versión del servidor: 8.0.30
--- Versión de PHP: 8.0.23
+-- Tiempo de generación: 13-04-2023 a las 19:26:56
+-- Versión del servidor: 10.4.27-MariaDB
+-- Versión de PHP: 8.1.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,13 +28,13 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `categoria` (
-  `idcategoria` bigint NOT NULL,
-  `nombre` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `descripcion` text CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `portada` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `datecreated` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `ruta` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `status` int NOT NULL DEFAULT '1'
+  `idcategoria` bigint(20) NOT NULL,
+  `nombre` varchar(255) NOT NULL,
+  `descripcion` text NOT NULL,
+  `portada` varchar(100) NOT NULL,
+  `datecreated` datetime NOT NULL DEFAULT current_timestamp(),
+  `ruta` varchar(255) NOT NULL,
+  `status` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -57,14 +57,14 @@ INSERT INTO `categoria` (`idcategoria`, `nombre`, `descripcion`, `portada`, `dat
 --
 
 CREATE TABLE `contacto` (
-  `id` bigint NOT NULL,
-  `nombre` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `email` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `mensaje` text CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `ip` varchar(15) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `dispositivo` varchar(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `useragent` text CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `datecreated` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+  `id` bigint(20) NOT NULL,
+  `nombre` varchar(200) NOT NULL,
+  `email` varchar(200) NOT NULL,
+  `mensaje` text NOT NULL,
+  `ip` varchar(15) NOT NULL,
+  `dispositivo` varchar(25) NOT NULL,
+  `useragent` text NOT NULL,
+  `datecreated` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -81,13 +81,55 @@ INSERT INTO `contacto` (`id`, `nombre`, `email`, `mensaje`, `ip`, `dispositivo`,
 --
 
 CREATE TABLE `detalle_pedido` (
-  `id` bigint NOT NULL,
-  `pedidoid` bigint NOT NULL,
-  `productoid` bigint NOT NULL,
+  `id` bigint(20) NOT NULL,
+  `pedidoid` bigint(20) NOT NULL,
+  `productoid` bigint(20) NOT NULL,
   `precio` decimal(11,2) NOT NULL,
   `USD` decimal(11,2) NOT NULL,
-  `cantidad` int NOT NULL
+  `cantidad` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `detalle_pedido`
+--
+
+INSERT INTO `detalle_pedido` (`id`, `pedidoid`, `productoid`, `precio`, `USD`, `cantidad`) VALUES
+(1, 1, 2, '45000.00', '9.52', 1),
+(2, 2, 1, '150000.00', '31.71', 1),
+(3, 2, 2, '45000.00', '9.52', 1),
+(4, 3, 4, '110000.00', '23.18', 1),
+(5, 3, 3, '78000.00', '16.44', 1),
+(6, 4, 3, '78000.00', '16.44', 2),
+(7, 4, 2, '45000.00', '9.52', 1),
+(8, 5, 1, '150000.00', '31.71', 1),
+(9, 5, 4, '110000.00', '23.18', 1),
+(10, 6, 1, '150000.00', '31.71', 1),
+(11, 7, 3, '78000.00', '16.44', 1),
+(12, 8, 1, '150000.00', '31.71', 1),
+(13, 9, 3, '78000.00', '16.44', 2),
+(14, 10, 1, '150000.00', '31.71', 1),
+(15, 11, 1, '150000.00', '31.71', 1),
+(16, 12, 1, '150000.00', '31.71', 1),
+(17, 13, 1, '150000.00', '31.71', 1),
+(18, 14, 1, '150000.00', '31.71', 1),
+(19, 15, 1, '150000.00', '31.71', 1),
+(20, 16, 3, '78000.00', '16.44', 1),
+(21, 17, 3, '78000.00', '16.44', 1),
+(22, 18, 3, '78000.00', '16.44', 1),
+(23, 19, 3, '78000.00', '16.44', 1),
+(24, 20, 1, '150000.00', '31.71', 1),
+(25, 20, 3, '78000.00', '16.44', 1),
+(26, 21, 4, '110000.00', '23.18', 1),
+(27, 21, 3, '78000.00', '16.44', 1),
+(28, 21, 2, '45000.00', '9.52', 2),
+(29, 21, 1, '150000.00', '31.71', 1),
+(30, 22, 3, '78000.00', '16.44', 1),
+(31, 22, 2, '45000.00', '9.52', 1),
+(32, 23, 3, '78000.00', '16.44', 1),
+(33, 23, 1, '150000.00', '31.71', 1),
+(34, 24, 4, '110000.00', '23.18', 1),
+(35, 25, 3, '78000.00', '16.44', 1),
+(36, 26, 1, '150000.00', '31.71', 1);
 
 -- --------------------------------------------------------
 
@@ -96,14 +138,39 @@ CREATE TABLE `detalle_pedido` (
 --
 
 CREATE TABLE `detalle_temp` (
-  `id` bigint NOT NULL,
-  `personaid` bigint NOT NULL,
-  `productoid` bigint NOT NULL,
+  `id` bigint(20) NOT NULL,
+  `personaid` bigint(20) NOT NULL,
+  `productoid` bigint(20) NOT NULL,
   `precio` decimal(11,2) NOT NULL,
   `USD` decimal(11,2) NOT NULL,
-  `cantidad` int NOT NULL,
-  `transaccionid` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL
+  `cantidad` int(11) NOT NULL,
+  `transaccionid` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `detalle_temp`
+--
+
+INSERT INTO `detalle_temp` (`id`, `personaid`, `productoid`, `precio`, `USD`, `cantidad`, `transaccionid`) VALUES
+(34, 1, 3, '78000.00', '0.00', 1, '2vb2stftt74u2caave9d5dq71i'),
+(81, 1, 2, '45000.00', '0.00', 1, 'c2nt4lml925uk991clmef8iu97'),
+(120, 1, 2, '45000.00', '0.00', 1, 'jrpc0frd6s6j76c0ade93utgg4'),
+(126, 1, 4, '110000.00', '0.00', 1, 'rfgpfh8mrmddfraerq5un4j7p3'),
+(149, 1, 2, '45000.00', '0.00', 1, 'ro07j0l9e1k6pg3up2l0iev0pc'),
+(155, 1, 2, '45000.00', '0.00', 1, 'bb48gak2emhoh032lq0pl3580f'),
+(156, 1, 2, '45000.00', '0.00', 1, 'ic4suirfh0tob4tq0n1p84fruj'),
+(160, 1, 2, '45000.00', '0.00', 1, '2t91ehn49l06bq0qc0i4hse3jg'),
+(162, 1, 2, '45000.00', '0.00', 1, 'e8dkq30hr672tsl04jcis13j9d'),
+(166, 1, 2, '45000.00', '0.00', 1, 'kdqvteekd8ra2r94pv83m7g13t'),
+(179, 1, 1, '150000.00', '0.00', 1, '2f1jpapgfrvq3af6sf4h9akbmc'),
+(180, 1, 2, '45000.00', '0.00', 1, '2f1jpapgfrvq3af6sf4h9akbmc'),
+(181, 3, 4, '110000.00', '0.00', 1, '3cdv76lg8qff8vlt494ophj5mr'),
+(182, 3, 3, '78000.00', '0.00', 1, '3cdv76lg8qff8vlt494ophj5mr'),
+(354, 3, 4, '110000.00', '0.00', 1, 'i193qifab1hp1rms129l125oq4'),
+(355, 3, 3, '78000.00', '0.00', 1, 'i193qifab1hp1rms129l125oq4'),
+(356, 3, 2, '45000.00', '0.00', 2, 'i193qifab1hp1rms129l125oq4'),
+(357, 3, 1, '150000.00', '0.00', 1, 'i193qifab1hp1rms129l125oq4'),
+(369, 3, 1, '150000.00', '0.00', 1, '0t7aagf2aahlrm9guejcantajt');
 
 -- --------------------------------------------------------
 
@@ -112,38 +179,40 @@ CREATE TABLE `detalle_temp` (
 --
 
 CREATE TABLE `empresa` (
-  `id` int NOT NULL,
-  `empresa` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `direccion` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `telefono` varchar(15) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `whatsapp` varchar(13) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `email_empresa` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `email_pedido` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `email_suscripcion` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `email_contacto` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `email_remitente` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `web_empresa` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `remitente` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `descripcion` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `nombre_tienda` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
+  `id` int(11) NOT NULL,
+  `empresa` varchar(100) NOT NULL,
+  `direccion` varchar(200) NOT NULL,
+  `telefono` varchar(15) NOT NULL,
+  `whatsapp` varchar(13) NOT NULL,
+  `email_empresa` varchar(50) NOT NULL,
+  `email_pedido` varchar(50) NOT NULL,
+  `email_suscripcion` varchar(50) NOT NULL,
+  `email_contacto` varchar(50) NOT NULL,
+  `email_remitente` varchar(50) NOT NULL,
+  `web_empresa` varchar(50) DEFAULT NULL,
+  `remitente` varchar(50) NOT NULL,
+  `descripcion` varchar(200) NOT NULL,
+  `nombre_tienda` varchar(50) NOT NULL,
   `costo_evio` decimal(11,2) NOT NULL,
   `costo_envioP` decimal(11,2) NOT NULL,
-  `urlpaypal` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `idcliente_paypal` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `secret_paypal` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `facebook` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `instagram` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `linkedin` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `twitter` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `logo` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL
+  `urlpaypal` varchar(100) NOT NULL,
+  `idcliente_paypal` varchar(200) NOT NULL,
+  `secret_paypal` varchar(200) NOT NULL,
+  `Public_Key_mercadopago` varchar(200) NOT NULL,
+  `Access_Token_mercadopago` varchar(200) NOT NULL,
+  `facebook` varchar(100) NOT NULL,
+  `instagram` varchar(100) DEFAULT NULL,
+  `linkedin` varchar(100) DEFAULT NULL,
+  `twitter` varchar(100) DEFAULT NULL,
+  `logo` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
 -- Volcado de datos para la tabla `empresa`
 --
 
-INSERT INTO `empresa` (`id`, `empresa`, `direccion`, `telefono`, `whatsapp`, `email_empresa`, `email_pedido`, `email_suscripcion`, `email_contacto`, `email_remitente`, `web_empresa`, `remitente`, `descripcion`, `nombre_tienda`, `costo_evio`, `costo_envioP`, `urlpaypal`, `idcliente_paypal`, `secret_paypal`, `facebook`, `instagram`, `linkedin`, `twitter`, `logo`) VALUES
-(1, 'Tienda online', 'Carrera 12 # 46 - 136, Quibdo-Chocó Colombia', '+(57)3155555555', '+3155555555', 'prueba@outlook.com', 'prueba@outlook.com', 'prueba@gmail.com', 'prueba@hotmail.com', 'no-reply@prueba.com', 'www.prueba.com', 'Tienda Virtual', 'La mejor tienda en línea con artículos de artesanía.', 'TiendaVirtual', '10.00', '47342.52', 'https://api-m.sandbox.paypal.com', 'AZJW8oTwEax_6DzMF3Sb_LX-Yb6xEIVpGTt_-eFrHMGKLP5vE96BSJYNuWsAPv7lkeestaXOQ-2qH0wJ', 'EMJ-Gc3MM3FHqoINWsFk3xwPf_QvpY3qkCgc4DFus4o78W7krUagRkG87vEIEHxGqgCGGmQka2mGkMqc', 'https://www.facebook.com/THE.BEAUTIFULL.PRETTY', 'https://www.instagram.com', 'https://www.facebook.com', 'https://www.facebook.com', 'img_bc8cf793c5d943d5c79f0a7c9341dd87.jpg');
+INSERT INTO `empresa` (`id`, `empresa`, `direccion`, `telefono`, `whatsapp`, `email_empresa`, `email_pedido`, `email_suscripcion`, `email_contacto`, `email_remitente`, `web_empresa`, `remitente`, `descripcion`, `nombre_tienda`, `costo_evio`, `costo_envioP`, `urlpaypal`, `idcliente_paypal`, `secret_paypal`, `Public_Key_mercadopago`, `Access_Token_mercadopago`, `facebook`, `instagram`, `linkedin`, `twitter`, `logo`) VALUES
+(1, 'Tienda online', 'Carrera 12 # 46 - 136, Quibdo-Chocó Colombia', '+(57)3155555555', '+3155555555', 'prueba@outlook.com', 'prueba@outlook.com', 'prueba@gmail.com', 'prueba@hotmail.com', 'no-reply@prueba.com', 'www.prueba.com', 'Tienda Virtual', 'La mejor tienda en línea con artículos de artesanía.', 'TiendaVirtual', '10.00', '47342.52', 'https://api-m.sandbox.paypal.com', 'AZJW8oTwEax_6DzMF3Sb_LX-Yb6xEIVpGTt_-eFrHMGKLP5vE96BSJYNuWsAPv7lkeestaXOQ-2qH0wJ', 'EMJ-Gc3MM3FHqoINWsFk3xwPf_QvpY3qkCgc4DFus4o78W7krUagRkG87vEIEHxGqgCGGmQka2mGkMqc', 'TEST-6f95f31a-de09-4441-aebb-d08520eabd5e', 'TEST-8569958790880393-032118-35a8bd2c6ec45e49a11113cbcd279a95-23627858', 'https://www.facebook.com/THE.BEAUTIFULL.PRETTY', 'https://www.instagram.com', 'https://www.facebook.com', 'https://www.facebook.com', 'img_bc8cf793c5d943d5c79f0a7c9341dd87.jpg');
 
 -- --------------------------------------------------------
 
@@ -152,9 +221,9 @@ INSERT INTO `empresa` (`id`, `empresa`, `direccion`, `telefono`, `whatsapp`, `em
 --
 
 CREATE TABLE `imagen` (
-  `id` bigint NOT NULL,
-  `productoid` bigint NOT NULL,
-  `img` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL
+  `id` bigint(20) NOT NULL,
+  `productoid` bigint(20) NOT NULL,
+  `img` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -173,7 +242,30 @@ INSERT INTO `imagen` (`id`, `productoid`, `img`) VALUES
 (10, 4, 'pro_58a57b67af2994c4c09aa55fe8d0bba4.jpg'),
 (11, 4, 'pro_259f3f5229b8ace862c31c5fe3e887ba.jpg'),
 (12, 4, 'pro_3b2585ca2492891f23032dcb67d5911a.jpg'),
-(13, 4, 'pro_a94168269ff5b7815afe720621120ead.jpg');
+(13, 4, 'pro_a94168269ff5b7815afe720621120ead.jpg'),
+(21, 6, 'pro_d8e27f2a3819c05f76a034b7e4788e8c.jpg'),
+(22, 6, 'pro_aa2f09e94d892dc18b4324179a9175c9.jpg'),
+(23, 7, 'pro_de85b40bcb35163f74a1f6de3751300e.jpg'),
+(24, 7, 'pro_3d8c02ddf7612c1d3e4eb922cb67d22c.jpg'),
+(25, 7, 'pro_99e6dfacd992e34450b130a5bed936ba.jpg'),
+(26, 7, 'pro_aa2f09e94d892dc18b4324179a9175c9.jpg'),
+(27, 7, 'pro_94f351e7cd2ac612823d458762b3a2cc.jpg'),
+(28, 8, 'pro_4c022d192242ab8407a3e63aaad48f93.jpg'),
+(29, 8, 'pro_77c82e98101bb36badae68d736119027.jpg'),
+(30, 8, 'pro_95bd86f0e5175b85a5666878d93e9005.jpg'),
+(31, 9, 'pro_9b67909dd5c16d5dd99db680f8c4b266.jpg'),
+(32, 9, 'pro_5d8398d24b9fdbebf804b165c1974e97.jpg'),
+(33, 10, 'pro_d0f6f93aa1fe2cf3380df99c6ac83d54.jpg'),
+(34, 10, 'pro_5c5fa9c55553e8d6fd34cffa931cb7d3.jpg'),
+(35, 10, 'pro_44d22c6e3525545c6e4e44521e7f95d4.jpg'),
+(36, 11, 'pro_94b52e85bd1ac78e93ab4f38df2766f5.jpg'),
+(37, 11, 'pro_e3ede2ad50219ad0ce9d88ca3910f31c.jpg'),
+(38, 11, 'pro_42a0bed9c0dfa8af3805b35cff4025f4.jpg'),
+(39, 12, 'pro_7793bb6ee15d37bf288502181e08acda.jpg'),
+(40, 12, 'pro_184d2eda71c501369cb97d5ae761cbbb.jpg'),
+(41, 12, 'pro_d524efeeddf4568e07f00fcbb35f303d.jpg'),
+(42, 13, 'pro_1cbac6c0bc73a561dbafb873418cee03.jpg'),
+(43, 13, 'pro_94b52e85bd1ac78e93ab4f38df2766f5.jpg');
 
 -- --------------------------------------------------------
 
@@ -182,10 +274,10 @@ INSERT INTO `imagen` (`id`, `productoid`, `img`) VALUES
 --
 
 CREATE TABLE `modulo` (
-  `idmodulo` bigint NOT NULL,
-  `titulo` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `descripcion` text CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `status` int NOT NULL DEFAULT '1'
+  `idmodulo` bigint(20) NOT NULL,
+  `titulo` varchar(50) NOT NULL,
+  `descripcion` text NOT NULL,
+  `status` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -211,20 +303,54 @@ INSERT INTO `modulo` (`idmodulo`, `titulo`, `descripcion`, `status`) VALUES
 --
 
 CREATE TABLE `pedido` (
-  `idpedido` bigint NOT NULL,
-  `referenciacobro` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `idtransaccionpaypal` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `datospaypal` text CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci,
-  `personaid` bigint NOT NULL,
-  `fecha` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `costo_envio` decimal(11,2) NOT NULL DEFAULT '0.00',
-  `costo_envioP` decimal(11,2) NOT NULL DEFAULT '0.00',
+  `idpedido` bigint(20) NOT NULL,
+  `referenciacobro` varchar(255) DEFAULT NULL,
+  `idtransaccionpaypal` varchar(255) DEFAULT NULL,
+  `datospaypal` text DEFAULT NULL,
+  `idtransaccionMercadopago` varchar(50) DEFAULT NULL,
+  `datosMercadopago` text DEFAULT NULL,
+  `personaid` bigint(20) NOT NULL,
+  `fecha` datetime NOT NULL DEFAULT current_timestamp(),
+  `costo_envio` decimal(11,2) NOT NULL DEFAULT 0.00,
+  `costo_envioP` decimal(11,2) NOT NULL DEFAULT 0.00,
   `monto` decimal(11,2) DEFAULT NULL,
-  `tipopagoid` bigint NOT NULL,
-  `direccion_envio` text CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `status` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
+  `tipopagoid` bigint(20) NOT NULL,
+  `direccion_envio` text NOT NULL,
+  `status` varchar(100) DEFAULT NULL,
   `USD` decimal(11,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `pedido`
+--
+
+INSERT INTO `pedido` (`idpedido`, `referenciacobro`, `idtransaccionpaypal`, `datospaypal`, `idtransaccionMercadopago`, `datosMercadopago`, `personaid`, `fecha`, `costo_envio`, `costo_envioP`, `monto`, `tipopagoid`, `direccion_envio`, `status`, `USD`) VALUES
+(1, NULL, NULL, NULL, '1313895501', '1313895501&approved&1313895501&approved&credit_card&8610383562&23627858-2adff656-37d0-45c6-bdfc-24cdf9ac3f15&MCO&aggregator&null', 1, '2023-04-08 14:34:57', '10.00', '47342.52', '92342.52', 3, 'carrera 7 \" 27 - 43, Quibdó-chocó', 'approved', '19.52'),
+(2, NULL, NULL, NULL, '1313896349', '1313896349&approved&1313896349&approved&credit_card&8610754074&23627858-54e84aea-3eb9-43a5-b381-abba1f9969d1&MCO&aggregator&null', 1, '2023-04-08 14:58:11', '10.00', '47342.52', '242342.52', 3, 'Carrera 12 #46-136 barrio Buenos Aires, Quibdó-chocó', 'approved', '51.23'),
+(3, NULL, '2V854856JL429103A', '{\"id\":\"3UC614625M979001X\",\"intent\":\"CAPTURE\",\"status\":\"COMPLETED\",\"purchase_units\":[{\"reference_id\":\"default\",\"amount\":{\"currency_code\":\"USD\",\"value\":\"49.62\"},\"payee\":{\"email_address\":\"sb-lsvq223179883@business.example.com\",\"merchant_id\":\"3SNJD34DNCM2C\"},\"description\":\"Compra de artículos en Tienda online por USD49.62 \",\"shipping\":{\"name\":{\"full_name\":\"John Doe\"},\"address\":{\"address_line_1\":\"Free Trade Zone\",\"admin_area_2\":\"Bogota\",\"admin_area_1\":\"Bogota\",\"postal_code\":\"110111\",\"country_code\":\"CO\"}},\"payments\":{\"captures\":[{\"id\":\"2V854856JL429103A\",\"status\":\"COMPLETED\",\"amount\":{\"currency_code\":\"USD\",\"value\":\"49.62\"},\"final_capture\":true,\"seller_protection\":{\"status\":\"ELIGIBLE\",\"dispute_categories\":[\"ITEM_NOT_RECEIVED\",\"UNAUTHORIZED_TRANSACTION\"]},\"create_time\":\"2023-04-08T20:15:32Z\",\"update_time\":\"2023-04-08T20:15:32Z\"}]}}],\"payer\":{\"name\":{\"given_name\":\"John\",\"surname\":\"Doe\"},\"email_address\":\"sb-g7wnt23228316@personal.example.com\",\"payer_id\":\"YJ9ESLTY95W2C\",\"address\":{\"country_code\":\"CO\"}},\"create_time\":\"2023-04-08T20:14:45Z\",\"update_time\":\"2023-04-08T20:15:32Z\",\"links\":[{\"href\":\"https://api.sandbox.paypal.com/v2/checkout/orders/3UC614625M979001X\",\"rel\":\"self\",\"method\":\"GET\"}]}', NULL, NULL, 3, '2023-04-08 15:15:33', '10.00', '47342.52', '235342.52', 1, 'carrera 7 \" 27 - 43, Quibdó-chocó', 'Aprobado', '49.62'),
+(4, NULL, NULL, NULL, '1313895661', '1313895661&approved&1313895661&approved&credit_card&8610687539&23627858-a8bfdb02-9fff-4bd9-a1b4-d0b5bf0736de&MCO&aggregator&null', 3, '2023-04-08 15:23:15', '10.00', '47342.52', '248342.52', 3, 'carrera 7 \" 27 - 43, Quibdó-chocó', 'Aprobado', '52.40'),
+(5, NULL, NULL, NULL, '1312479906', '1312479906&approved&1312479906&approved&credit_card&8615159481&23627858-3d22cdf8-ac5b-451c-9226-05df39ecf4a7&MCO&aggregator&null', 3, '2023-04-08 19:12:51', '10.00', '47342.52', '307342.52', 3, 'Calle 46 Barrio Buenos Aires, 270001', 'Aprobado', '64.89'),
+(6, NULL, NULL, NULL, '1312480178', '1312480178&approved&1312480178&approved&credit_card&8617194012&23627858-804e6bf8-e9d8-448e-83db-e51be19a4050&MCO&aggregator&null', 3, '2023-04-08 21:00:19', '10.00', '47342.52', '197342.52', 3, 'Carrera 12 #46-136 barrio Buenos Aires, Quibdó-chocó', 'Aprobado', '41.71'),
+(7, NULL, NULL, NULL, '1312480320', '1312480320&approved&1312480320&approved&credit_card&8617155489&23627858-75a57771-e20f-40e8-90a0-f51ef4c33c5f&MCO&aggregator&null', 3, '2023-04-08 21:43:08', '10.00', '47342.52', '125342.52', 3, 'Calle 46 Barrio Buenos Aires, 270001', 'Aprobado', '26.44'),
+(8, NULL, NULL, NULL, '1312481168', '1312481168&approved&1312481168&approved&credit_card&8617251217&23627858-c7f7224d-7aa2-42ee-b417-0f9f03230c03&MCO&aggregator&null', 3, '2023-04-08 21:53:12', '10.00', '47342.52', '197342.52', 3, 'carrera 7 \" 27 - 43, Quibdó-chocó', 'Aprobado', '41.71'),
+(9, NULL, NULL, NULL, '1312481196', '1312481196&approved&1312481196&approved&credit_card&8617281097&23627858-84b978cb-0cf1-4402-a438-2d8d0b008b98&MCO&aggregator&null', 3, '2023-04-08 21:56:30', '10.00', '47342.52', '203342.52', 3, 'Carrera 12 #46-136 barrio Buenos Aires, Quibdo-choco', 'Aprobado', '42.88'),
+(10, NULL, '1YH02357KX607651M', '{\"id\":\"5HP31149F5206280N\",\"intent\":\"CAPTURE\",\"status\":\"COMPLETED\",\"purchase_units\":[{\"reference_id\":\"default\",\"amount\":{\"currency_code\":\"USD\",\"value\":\"41.71\"},\"payee\":{\"email_address\":\"sb-lsvq223179883@business.example.com\",\"merchant_id\":\"3SNJD34DNCM2C\"},\"description\":\"Compra de artículos en Tienda online por USD41.71 \",\"shipping\":{\"name\":{\"full_name\":\"John Doe\"},\"address\":{\"address_line_1\":\"Free Trade Zone\",\"admin_area_2\":\"Bogota\",\"admin_area_1\":\"Bogota\",\"postal_code\":\"110111\",\"country_code\":\"CO\"}},\"payments\":{\"captures\":[{\"id\":\"1YH02357KX607651M\",\"status\":\"COMPLETED\",\"amount\":{\"currency_code\":\"USD\",\"value\":\"41.71\"},\"final_capture\":true,\"seller_protection\":{\"status\":\"ELIGIBLE\",\"dispute_categories\":[\"ITEM_NOT_RECEIVED\",\"UNAUTHORIZED_TRANSACTION\"]},\"create_time\":\"2023-04-09T13:46:41Z\",\"update_time\":\"2023-04-09T13:46:41Z\"}]}}],\"payer\":{\"name\":{\"given_name\":\"John\",\"surname\":\"Doe\"},\"email_address\":\"sb-g7wnt23228316@personal.example.com\",\"payer_id\":\"YJ9ESLTY95W2C\",\"address\":{\"country_code\":\"CO\"}},\"create_time\":\"2023-04-09T13:46:01Z\",\"update_time\":\"2023-04-09T13:46:41Z\",\"links\":[{\"href\":\"https://api.sandbox.paypal.com/v2/checkout/orders/5HP31149F5206280N\",\"rel\":\"self\",\"method\":\"GET\"}]}', NULL, NULL, 3, '2023-04-09 02:04:27', '10.00', '47342.52', '197342.52', 1, 'carrera 7 \" 27 - 43, Quibdó-chocó', 'Aprobado', '41.71'),
+(11, NULL, NULL, NULL, '1313906521', '1313906521&approved&1313906521&approved&credit_card&8620144707&23627858-ac6af23e-0104-49d9-a760-e0724903f454&MCO&aggregator&null', 3, '2023-04-09 02:09:25', '10.00', '47342.52', '197342.52', 3, 'Calle 46 Barrio Buenos Aires, Quibdó-chocó', 'Aprobado', '41.71'),
+(12, NULL, NULL, NULL, '1312482336', '1312482336&approved&1312482336&approved&credit_card&8620186659&23627858-c5c4ae82-38f5-4b8a-b3b9-b7f8590088ff&MCO&aggregator&null', 3, '2023-04-09 02:12:39', '10.00', '47342.52', '197342.52', 3, 'Carrera 12 #46-136, Quibdó-chocó', 'Aprobado', '41.71'),
+(13, NULL, NULL, NULL, '1313906651', '1313906651&approved&1313906651&approved&credit_card&8620745981&23627858-e968d913-90a1-492e-a483-02838c0427e0&MCO&aggregator&null', 3, '2023-04-09 09:35:28', '10.00', '47342.52', '197342.52', 3, 'Carrera 12 #46-136 barrio Buenos Aires, Quibdó-chocó', 'Aprobado', '41.71'),
+(14, NULL, NULL, NULL, '1312482718', '1312482718&approved&1312482718&approved&credit_card&8623003558&23627858-1d845b69-6eb7-4fe6-9f12-3cd77cbc2f92&MCO&aggregator&null', 3, '2023-04-09 11:25:41', '10.00', '47342.52', '197342.52', 3, 'carrera 7 \" 27 - 43, Quibdó-chocó', 'Aprobado', '41.71'),
+(15, NULL, NULL, NULL, '1312482892', '1312482892&approved&1312482892&approved&credit_card&8623999674&23627858-205e95b1-1bce-4df6-81b3-e4cd324e1125&MCO&aggregator&null', 3, '2023-04-09 12:45:15', '10.00', '47342.52', '197342.52', 3, 'carrera 7 \" 27 - 43, Quibdó-chocó', 'Aprobado', '41.71'),
+(16, NULL, NULL, NULL, '1313907215', '1313907215&approved&1313907215&approved&credit_card&8624667027&23627858-ddd84068-df18-4bb5-83c4-89138994e1a0&MCO&aggregator&null', 3, '2023-04-09 14:32:31', '10.00', '47342.52', '125342.52', 3, 'Carrera 12 #46-136 barrio Buenos Aires, Quibdó-chocó', 'Aprobado', '26.44'),
+(17, NULL, '1313908265', NULL, '1313908265', '1313908265&approved&1313908265&approved&credit_card&8624961443&23627858-9dd35394-6a67-4118-805e-f2e3bf95b179&MCO&aggregator&null', 3, '2023-04-09 15:00:03', '10.00', '47342.52', '125342.52', 3, 'Carrera 12 #46-136 barrio Buenos Aires, Quibdó-chocó', 'Completo', '26.44'),
+(18, NULL, NULL, NULL, '1313907359', '1313907359&approved&1313907359&approved&credit_card&8625021659&23627858-41884758-3fa2-428d-a530-29aa7a2a7302&MCO&aggregator&null', 3, '2023-04-09 15:05:25', '10.00', '47342.52', '125342.52', 3, 'Carrera 12 #46-136 barrio Buenos Aires, Quibdó-chocó', 'Aprobado', '26.44'),
+(19, NULL, '1313907461', NULL, '1313907461', '1313907461&approved&1313907461&approved&credit_card&8625879088&23627858-f29b82a0-14ef-4cbc-b147-6ba22d2510f8&MCO&aggregator&null', 3, '2023-04-09 15:38:08', '10.00', '47342.52', '125342.52', 3, 'Carrera 12 #46-136 barrio Buenos Aires, Quibdó-chocó', 'Completo', '26.44'),
+(20, NULL, NULL, NULL, '1313909795', '1313909795&approved&1313909795&approved&credit_card&8630053473&23627858-01302cc9-f099-415e-8cbd-aaa17a01bc57&MCO&aggregator&null', 3, '2023-04-09 21:38:08', '10.00', '47342.52', '275342.52', 3, 'Barrio Buenos Aires, 270001', 'Aprobado', '58.15'),
+(21, NULL, '1312484046', NULL, '1312484046', '1312484046&approved&1312484046&approved&credit_card&8630219765&23627858-3da0e8b5-ab59-4cb5-834b-003e9b1f3eff&MCO&aggregator&null', 3, '2023-04-09 22:00:18', '10.00', '47342.52', '475342.52', 3, 'Calle 46 Barrio Buenos Aires, Quibdó-chocó', 'Completo', '100.37'),
+(22, NULL, NULL, NULL, '1313911883', '1313911883&approved&1313911883&approved&credit_card&8634562187&23627858-be2a8d99-24ca-41c0-9fcc-b2425f421289&MCO&aggregator&null', 3, '2023-04-10 09:13:08', '10.00', '47342.52', '170342.52', 3, 'carrera 7 \" 27 - 43, Quibdó-chocó', 'Aprobado', '35.96'),
+(23, NULL, NULL, NULL, '1313915033', '1313915033&approved&1313915033&approved&credit_card&8635825314&23627858-485d2695-81f9-44a1-9cd4-c2ecb0c3998e&MCO&aggregator&null', 3, '2023-04-10 09:23:38', '10.00', '47342.52', '275342.52', 3, 'carrera 7 \" 27 - 43, Quibdó-chocó', 'Aprobado', '58.15'),
+(24, NULL, '1312495064', NULL, '1312495064', '1312495064&approved&1312495064&approved&credit_card&8647961569&23627858-4ddf4fa2-4ecc-4c9f-a154-b6b193440974&MCO&aggregator&null', 3, '2023-04-10 18:23:57', '10.00', '47342.52', '157342.52', 3, 'carrera 7 \" 27 - 43, Quibdó-chocó', 'Completo', '33.18'),
+(25, NULL, '1313960721', NULL, '1313960721', '1313960721&approved&1313960721&approved&credit_card&8663773835&23627858-921eda05-eb74-48b0-b779-511491b6edd1&MCO&aggregator&null', 3, '2023-04-11 15:44:38', '10.00', '47342.52', '125342.52', 3, 'carrera 7 \" 27 - 43, Quibdo-choco', 'Completo', '26.44'),
+(26, NULL, '1313960907', NULL, '1313960907', '1313960907&approved&1313960907&approved&credit_card&8664518812&23627858-78f66d85-c93e-4313-8c7e-bce8b5b7cb42&MCO&aggregator&null', 3, '2023-04-11 15:56:20', '10.00', '47342.52', '197342.52', 3, 'carrera 7 \" 27 - 43, Quibdó-chocó', 'Completo', '41.71');
 
 -- --------------------------------------------------------
 
@@ -233,13 +359,13 @@ CREATE TABLE `pedido` (
 --
 
 CREATE TABLE `permisos` (
-  `idpermiso` bigint NOT NULL,
-  `rolid` bigint NOT NULL,
-  `moduloid` bigint NOT NULL,
-  `r` int NOT NULL DEFAULT '0',
-  `w` int NOT NULL DEFAULT '0',
-  `u` int NOT NULL DEFAULT '0',
-  `d` int NOT NULL DEFAULT '0'
+  `idpermiso` bigint(20) NOT NULL,
+  `rolid` bigint(20) NOT NULL,
+  `moduloid` bigint(20) NOT NULL,
+  `r` int(11) NOT NULL DEFAULT 0,
+  `w` int(11) NOT NULL DEFAULT 0,
+  `u` int(11) NOT NULL DEFAULT 0,
+  `d` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -295,20 +421,20 @@ INSERT INTO `permisos` (`idpermiso`, `rolid`, `moduloid`, `r`, `w`, `u`, `d`) VA
 --
 
 CREATE TABLE `persona` (
-  `idpersona` bigint NOT NULL,
-  `identificacion` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `nombres` varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `apellidos` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `telefono` bigint NOT NULL,
-  `email_user` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `password` varchar(75) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `nit` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `nombrefiscal` varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `direccionfiscal` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `token` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `rolid` bigint NOT NULL,
-  `datecreated` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `status` int NOT NULL DEFAULT '1'
+  `idpersona` bigint(20) NOT NULL,
+  `identificacion` varchar(30) DEFAULT NULL,
+  `nombres` varchar(80) NOT NULL,
+  `apellidos` varchar(100) NOT NULL,
+  `telefono` bigint(20) NOT NULL,
+  `email_user` varchar(100) NOT NULL,
+  `password` varchar(75) NOT NULL,
+  `nit` varchar(20) DEFAULT NULL,
+  `nombrefiscal` varchar(80) DEFAULT NULL,
+  `direccionfiscal` varchar(100) DEFAULT NULL,
+  `token` varchar(100) DEFAULT NULL,
+  `rolid` bigint(20) NOT NULL,
+  `datecreated` datetime NOT NULL DEFAULT current_timestamp(),
+  `status` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -316,7 +442,7 @@ CREATE TABLE `persona` (
 --
 
 INSERT INTO `persona` (`idpersona`, `identificacion`, `nombres`, `apellidos`, `telefono`, `email_user`, `password`, `nit`, `nombrefiscal`, `direccionfiscal`, `token`, `rolid`, `datecreated`, `status`) VALUES
-(1, '107745826', 'Admin', 'Admin', 3155555555, 'prueba@gmail.com', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', NULL, NULL, NULL, 'e4142d7420fc55a77fac-46e159442a771efcc217-d3f131729569936a6639-1044b70bbd9bb3d16dcf', 1, '2022-10-23 10:36:08', 1),
+(1, '107745826', 'Administrador', 'del Sistema', 3155555555, 'prueba@gmail.com', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', NULL, NULL, NULL, 'e4142d7420fc55a77fac-46e159442a771efcc217-d3f131729569936a6639-1044b70bbd9bb3d16dcf', 1, '2022-10-23 10:36:08', 1),
 (2, '542568956', 'Mateo', 'Mena Asprilla', 3124943527, 'hmenam@miuniclaretiana.edu.co', 'cbe7f5307c2a3e3bbb9ad8602d7db536c2fad6fa2b4d7c2f4ec58dd54a8e6e83', '', '', '', NULL, 3, '2022-12-27 16:20:06', 1),
 (3, '85425695', 'Haminton', 'Mena Mena', 3124943527, 'hamintonjair@gmail.com', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', NULL, NULL, NULL, NULL, 3, '2022-12-29 10:22:30', 1),
 (5, '24091989', 'Mateo', 'Mena asprilla', 3124943527, 'mafia00796@hotmail.com', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', NULL, NULL, NULL, NULL, 2, '2022-12-29 14:17:30', 1);
@@ -328,13 +454,13 @@ INSERT INTO `persona` (`idpersona`, `identificacion`, `nombres`, `apellidos`, `t
 --
 
 CREATE TABLE `post` (
-  `idpost` bigint NOT NULL,
-  `titulo` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `contenido` text CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `portada` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `datecreate` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `ruta` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `status` int NOT NULL DEFAULT '1'
+  `idpost` bigint(20) NOT NULL,
+  `titulo` varchar(255) NOT NULL,
+  `contenido` text NOT NULL,
+  `portada` varchar(100) DEFAULT NULL,
+  `datecreate` datetime NOT NULL DEFAULT current_timestamp(),
+  `ruta` varchar(255) NOT NULL,
+  `status` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -364,17 +490,17 @@ INSERT INTO `post` (`idpost`, `titulo`, `contenido`, `portada`, `datecreate`, `r
 --
 
 CREATE TABLE `producto` (
-  `idproducto` bigint NOT NULL,
-  `categoriaid` bigint NOT NULL,
-  `codigo` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `nombre` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `descripcion` text CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
+  `idproducto` bigint(20) NOT NULL,
+  `categoriaid` bigint(20) NOT NULL,
+  `codigo` varchar(30) NOT NULL,
+  `nombre` varchar(255) NOT NULL,
+  `descripcion` text NOT NULL,
   `precio` decimal(11,2) NOT NULL,
-  `stock` int NOT NULL,
-  `imagen` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci DEFAULT NULL,
-  `datecreated` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `ruta` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `status` int NOT NULL DEFAULT '1',
+  `stock` int(11) NOT NULL,
+  `imagen` varchar(100) DEFAULT NULL,
+  `datecreated` datetime NOT NULL DEFAULT current_timestamp(),
+  `ruta` varchar(255) NOT NULL,
+  `status` int(11) NOT NULL DEFAULT 1,
   `USD` decimal(11,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
@@ -383,10 +509,18 @@ CREATE TABLE `producto` (
 --
 
 INSERT INTO `producto` (`idproducto`, `categoriaid`, `codigo`, `nombre`, `descripcion`, `precio`, `stock`, `imagen`, `datecreated`, `ruta`, `status`, `USD`) VALUES
-(1, 1, '1452548', 'Chaquetas para hombres', '<table style=\"border-collapse: collapse; width: 99.8041%; height: 44.7916px;\" border=\"1\"><colgroup><col style=\"width: 50.0088%;\"><col style=\"width: 50.0088%;\"></colgroup> <tbody> <tr style=\"height: 22.3958px;\"> <td style=\"height: 22.3958px;\">Color</td> <td style=\"height: 22.3958px;\">Talla</td> </tr> <tr style=\"height: 22.3958px;\"> <td style=\"height: 22.3958px;\">Azul</td> <td style=\"height: 22.3958px;\">S, M, L</td> </tr> <tr> <td>Blanco</td> <td>L,&nbsp;</td> </tr> </tbody> </table>', '150000.00', 10, NULL, '2022-12-23 19:41:14', 'Chaquetas-para-hombres', 1, '31.71'),
-(2, 3, '458526', 'Blusas', '<p style=\"text-align: center;\">Blusas talla &uacute;nica para mujeres</p>', '45000.00', 10, NULL, '2022-12-23 19:52:54', 'Blusas', 1, '9.52'),
-(3, 1, '4856245', 'camisas', '<p>Camisas para caballeros</p>', '78000.00', 15, NULL, '2022-12-23 19:55:21', 'camisas', 1, '16.44'),
-(4, 5, '485675', 'Reloj', '<p>Las mejores marcas de relojes para caballeros</p>', '110000.00', 5, NULL, '2022-12-23 19:57:18', 'Reloj', 1, '23.18');
+(1, 1, '1452548', 'Chaquetas para hombres', '<table style=\"border-collapse: collapse; width: 99.8041%; height: 44.7916px;\" border=\"1\"><colgroup><col style=\"width: 50.0088%;\"><col style=\"width: 50.0088%;\"></colgroup> <tbody> <tr style=\"height: 22.3958px;\"> <td style=\"height: 22.3958px;\">Color</td> <td style=\"height: 22.3958px;\">Talla</td> </tr> <tr style=\"height: 22.3958px;\"> <td style=\"height: 22.3958px;\">Azul</td> <td style=\"height: 22.3958px;\">S, M, L</td> </tr> <tr> <td>Blanco</td> <td>L,&nbsp;</td> </tr> </tbody> </table>', '150000.00', 11, NULL, '2022-12-23 19:41:14', 'Chaquetas-para-hombres', 1, '31.71'),
+(2, 3, '458526', 'Blusas', '<p style=\"text-align: center;\">Blusas talla &uacute;nica para mujeres</p>', '45000.00', 17, NULL, '2022-12-23 19:52:54', 'Blusas', 1, '9.52'),
+(3, 1, '4856245', 'camisas', '<p>Camisas para caballeros</p>', '78000.00', 0, NULL, '2022-12-23 19:55:21', 'camisas', 1, '16.44'),
+(4, 5, '485675', 'Reloj', '<p>Las mejores marcas de relojes para caballeros</p>', '110000.00', 1, NULL, '2022-12-23 19:57:18', 'Reloj', 1, '23.18'),
+(6, 1, '4586435', 'Suéter polo para hombres', '<p>Marca polo</p>', '45000.00', 15, NULL, '2023-04-13 11:48:23', 'Sueter-polo-para-hombres', 1, '9.51'),
+(7, 1, '97385465', 'Tenis nike', '<p>Tenis deportivos</p>', '150000.00', 16, NULL, '2023-04-13 11:50:40', 'Tenis-nike', 1, '31.71'),
+(8, 1, '9234345', 'Tenis jordan', '<p>Lo mejor que hay</p>', '250999.00', 20, NULL, '2023-04-13 11:52:38', 'Tenis-jordan', 1, '53.06'),
+(9, 1, '365436', 'Tenis adidas', '<p>Exclusivos para festivos</p>', '240999.00', 17, NULL, '2023-04-13 11:54:08', 'Tenis-adidas', 1, '50.95'),
+(10, 5, '6492642', 'Reloj Samsung', '<p>reloj analogo y digital</p>', '59000.00', 15, NULL, '2023-04-13 12:02:34', 'Reloj-Samsung', 1, '12.47'),
+(11, 5, '89202472', 'Reloj Casio', '<p>Reloj para Hombres</p>', '89999.00', 17, NULL, '2023-04-13 12:04:23', 'Reloj-Casio', 1, '19.02'),
+(12, 6, '6213842', 'Gorra Beisolera', '<p>Exclusiva para deportes</p>', '77999.00', 30, NULL, '2023-04-13 12:06:08', 'Gorra-Beisolera', 1, '16.49'),
+(13, 6, '82303452', 'Gorra casual', '<p>Exclusivamente para d&iacute;as casuales</p>', '35999.00', 25, NULL, '2023-04-13 12:08:00', 'Gorra-casual', 1, '7.61');
 
 -- --------------------------------------------------------
 
@@ -395,12 +529,12 @@ INSERT INTO `producto` (`idproducto`, `categoriaid`, `codigo`, `nombre`, `descri
 --
 
 CREATE TABLE `reembolso` (
-  `id` bigint NOT NULL,
-  `pedidoid` bigint NOT NULL,
-  `idtransaccion` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `datosreembolso` text CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `observacion` text CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `status` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL
+  `id` bigint(20) NOT NULL,
+  `pedidoid` bigint(20) NOT NULL,
+  `idtransaccion` varchar(255) NOT NULL,
+  `datosreembolso` text NOT NULL,
+  `observacion` text NOT NULL,
+  `status` varchar(150) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -418,10 +552,10 @@ INSERT INTO `reembolso` (`id`, `pedidoid`, `idtransaccion`, `datosreembolso`, `o
 --
 
 CREATE TABLE `rol` (
-  `idrol` bigint NOT NULL,
-  `nombrerol` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `descripcion` text CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `status` int NOT NULL DEFAULT '1'
+  `idrol` bigint(20) NOT NULL,
+  `nombrerol` varchar(50) NOT NULL,
+  `descripcion` text NOT NULL,
+  `status` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -441,10 +575,10 @@ INSERT INTO `rol` (`idrol`, `nombrerol`, `descripcion`, `status`) VALUES
 --
 
 CREATE TABLE `suscripciones` (
-  `idsuscripcion` bigint NOT NULL,
-  `nombre` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `email` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `datecreated` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+  `idsuscripcion` bigint(20) NOT NULL,
+  `nombre` varchar(200) NOT NULL,
+  `email` varchar(200) NOT NULL,
+  `datecreated` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -461,9 +595,9 @@ INSERT INTO `suscripciones` (`idsuscripcion`, `nombre`, `email`, `datecreated`) 
 --
 
 CREATE TABLE `tipopago` (
-  `idtipopago` bigint NOT NULL,
-  `tipopago` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
-  `status` int NOT NULL DEFAULT '1'
+  `idtipopago` bigint(20) NOT NULL,
+  `tipopago` varchar(100) NOT NULL,
+  `status` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
@@ -473,7 +607,7 @@ CREATE TABLE `tipopago` (
 INSERT INTO `tipopago` (`idtipopago`, `tipopago`, `status`) VALUES
 (1, 'PayPal', 1),
 (2, 'Efectivo', 1),
-(3, 'Tarjeta', 1);
+(3, 'Mercadopago', 1);
 
 --
 -- Índices para tablas volcadas
@@ -595,97 +729,97 @@ ALTER TABLE `tipopago`
 -- AUTO_INCREMENT de la tabla `categoria`
 --
 ALTER TABLE `categoria`
-  MODIFY `idcategoria` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `idcategoria` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de la tabla `contacto`
 --
 ALTER TABLE `contacto`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_pedido`
 --
 ALTER TABLE `detalle_pedido`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_temp`
 --
 ALTER TABLE `detalle_temp`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=370;
 
 --
 -- AUTO_INCREMENT de la tabla `empresa`
 --
 ALTER TABLE `empresa`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `imagen`
 --
 ALTER TABLE `imagen`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=44;
 
 --
 -- AUTO_INCREMENT de la tabla `modulo`
 --
 ALTER TABLE `modulo`
-  MODIFY `idmodulo` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `idmodulo` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT de la tabla `pedido`
 --
 ALTER TABLE `pedido`
-  MODIFY `idpedido` bigint NOT NULL AUTO_INCREMENT;
+  MODIFY `idpedido` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT de la tabla `permisos`
 --
 ALTER TABLE `permisos`
-  MODIFY `idpermiso` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
+  MODIFY `idpermiso` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
 
 --
 -- AUTO_INCREMENT de la tabla `persona`
 --
 ALTER TABLE `persona`
-  MODIFY `idpersona` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `idpersona` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `post`
 --
 ALTER TABLE `post`
-  MODIFY `idpost` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `idpost` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT de la tabla `producto`
 --
 ALTER TABLE `producto`
-  MODIFY `idproducto` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `idproducto` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT de la tabla `reembolso`
 --
 ALTER TABLE `reembolso`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `rol`
 --
 ALTER TABLE `rol`
-  MODIFY `idrol` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `idrol` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `suscripciones`
 --
 ALTER TABLE `suscripciones`
-  MODIFY `idsuscripcion` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `idsuscripcion` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `tipopago`
 --
 ALTER TABLE `tipopago`
-  MODIFY `idtipopago` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `idtipopago` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Restricciones para tablas volcadas

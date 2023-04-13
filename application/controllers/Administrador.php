@@ -88,7 +88,8 @@ class Administrador extends CI_Controller
 			$pagos = array(
 				'ventasMDia' => $this->DashboardModel->selectVentasMes($anio,$mes),
 				'grafica' =>"ventasMes",			
-			);			
+			);		
+			
 			$script =  $this->Helpers->getFile("layouts/Modal/graficas",$pagos);
 			echo $script;
 			die();
