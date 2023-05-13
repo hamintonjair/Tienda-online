@@ -104,6 +104,7 @@ class Administrador extends CI_Controller
 				'ventasAnio' => $this->DashboardModel->selectVentasAnio($anio),
 				'grafica' =>"ventasAnio",			
 			);	
+
 			$script =  $this->Helpers->getFile("layouts/Modal/graficas",$pagos);
 			echo $script;
 			die();

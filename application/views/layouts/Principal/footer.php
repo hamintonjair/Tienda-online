@@ -114,7 +114,7 @@
 		const smony = "<?= SMONEY; ?>";
 	</script>
 <!--===============================================================================================-->	
-	<script src="<?php echo base_url(); ?>assets/Template/Cliente/assets2/vendor/jquery/jquery-3.2.1.min.js"></script>
+	<script src="<?php echo base_url(); ?>assets/Template/Cliente/assets2/vendor/jquery/jquery-3.2.1.min.js"integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVpDMNlSqbTpbvScRV14EaFQ2YYGgdQRVJS8s9a8LvNVk" crossorigin="anonymous"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
 <!--===============================================================================================-->
@@ -149,5 +149,18 @@
 	<script type="text/javascript" src="<?php echo base_url(); ?>assets/libreria/sweetalert2/dist/sweetalert2.min.js"></script>
 	<script src="<?php echo base_url(); ?>assets/Template/Admin/js/functions_admin.js"></script>
 	<script src="<?php echo base_url(); ?>assets/Template/Admin/js/functions_login.js"></script>
+	<!-- <script>
+    $(document).ready(function() {
+        setTimeout(function() {
+            $('#modal-publicidad').modal('show');
+			document.getElementById('modal-publicidad').style.display = 'block';
+        }, 9000);
+
+		var closeBtn = document.getElementsByClassName("#close");
+        closeBtn.onclick = function() {
+            document.getElementById('modal-publicidad').style.display = 'none';
+        }
+    }); -->
+</script>
 </body>
 </html>

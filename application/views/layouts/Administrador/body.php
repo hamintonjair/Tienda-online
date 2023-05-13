@@ -25,7 +25,9 @@
             <li><a class="dropdown-item"  href="<?php echo base_url(); ?>configuracion "><i class="fa fa-cog fa-lg"></i>Configuración</a></li>
             <?php  };?> 
             <?php  if(!empty($_SESSION['permisos'][10]->r)){ ?>
-            <li><a class="dropdown-item"  href="https://drive.google.com/drive/folders/1kMgOQgKu0LnKs39kJ2Eu117QrNCWQ2A4?usp=sharing" target="_blank" rel="noopener"><i class="fa fa-info-circle" aria-hidden="true"></i>
+            <li><a class="dropdown-item"  href="https://drive.google.com/file/d/1B2PJUQiN1Lx33sge__iYaBHGK-mp15TQ/view?usp=sharing" target="_blank" rel="noopener"><i class="fa fa-address-book" aria-hidden="true"></i>
+Manual de usuario</a></li>
+<li><a class="dropdown-item"  href="https://www.youtube.com/watch?v=29XFnOAO4Ao&list=PLHxr3bIkrNaIJ-FC0sNysDck2nSM8v7Vw&pp=gAQB" target="_blank" rel="noopener"><i class="fa fa-info-circle" aria-hidden="true"></i>
 Ayuda</a></li>
            <?php  };?> 
             <li><a class="dropdown-item"  href="<?php echo base_url(); ?>login/logout"><i class="fa fa-sign-out fa-lg"></i>Cerrear sesión</a></li>

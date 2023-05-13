@@ -913,11 +913,22 @@ class Tienda extends CI_Controller {
 			}
 		
 	}
+	//vistar cuando no se completa el pago
 	public function proceso_fallido(){
 		$this->load->view('layouts/Principal/header');
 		$this->load->view('layouts/Principal/Carrito/modalCarrito');			
 		$this->load->view('layouts/Principal/ConfirmarPedidos/fallo');
 		$this->load->view('layouts/Principal/footer');
 	}
+
+	public function set_modal_cookie($id) {
+
+		var_dump($id);exit();
+		$cookie_name = 'modal_viewed';
+		if (!isset($_COOKIE[$cookie_name])) {
+		  setcookie($cookie_name, 'true', time() + 3600, '/');
+		}
+	  }
+
 
 }

@@ -1,164 +1,164 @@
 var divLoading = document.querySelector("#divLoading");
-$(".js-select2").each(function(){
-	$(this).select2({
-		minimumResultsForSearch: 20,
-		dropdownParent: $(this).next('.dropDownSelect2')
-	});
+$(".js-select2").each(function() {
+    $(this).select2({
+        minimumResultsForSearch: 20,
+        dropdownParent: $(this).next('.dropDownSelect2')
+    });
 });
 
 
 $('.parallax100').parallax100();
 
 $('.gallery-lb').each(function() { // the containers for all your galleries
-	$(this).magnificPopup({
+    $(this).magnificPopup({
         delegate: 'a', // the selector for gallery item
         type: 'image',
         gallery: {
-        	enabled:true
+            enabled: true
         },
         mainClass: 'mfp-fade'
     });
 });
 
-$('.js-addwish-b2').on('click', function(e){
-	e.preventDefault();
+$('.js-addwish-b2').on('click', function(e) {
+    e.preventDefault();
 });
 
-$('.js-addwish-b2').each(function(){
-	var nameProduct = $(this).parent().parent().find('.js-name-b2').html();
+$('.js-addwish-b2').each(function() {
+    var nameProduct = $(this).parent().parent().find('.js-name-b2').html();
 
-	$(this).on('click', function(){
-		MostrarSuccess(nameProduct, "¡Se agrego al corrito!", "success");
-		// $(this).addClass('js-addedwish-b2');
-		// $(this).off('click');
-	});
+    $(this).on('click', function() {
+        MostrarSuccess(nameProduct, "¡Se agrego al corrito!", "success");
+        // $(this).addClass('js-addedwish-b2');
+        // $(this).off('click');
+    });
 });
 
-$('.js-addwish-detail').each(function(){
-	var nameProduct = $(this).parent().parent().parent().find('.js-name-detail').html();
+$('.js-addwish-detail').each(function() {
+    var nameProduct = $(this).parent().parent().parent().find('.js-name-detail').html();
 
-	$(this).on('click', function(){
-		MostrarSuccess(nameProduct, "is added to wishlist !", "success");
+    $(this).on('click', function() {
+        MostrarSuccess(nameProduct, "is added to wishlist !", "success");
 
-		$(this).addClass('js-addedwish-detail');
-		$(this).off('click');
-	});
+        $(this).addClass('js-addedwish-detail');
+        $(this).off('click');
+    });
 });
 
 /*---------------------------------------------*/
 //añadir al carro de compra
-$('.js-addcart-detail').each(function(){
-	let nameProduct = $(this).parent().parent().parent().parent().find('.js-name-detail').html();
-	let base_url = 'http://localhost/Tienda-online/';
-	let cant = 1;
-	$(this).on('click', function(){
-		let id = this.getAttribute('id');
+$('.js-addcart-detail').each(function() {
+    let nameProduct = $(this).parent().parent().parent().parent().find('.js-name-detail').html();
+    let base_url = 'http://localhost/Tienda-online/';
+    let cant = 1;
+    $(this).on('click', function() {
+        let id = this.getAttribute('id');
 
-		if(document.querySelector('#cant-product')){
-			cant = document.querySelector('#cant-product').value;
-		}
-		if(this.getAttribute('pr')){
-			cant = this.getAttribute('pr');
-		}
-	
-		if(isNaN(cant) || cant < 1){
-			MostrarAlertaAlert("Error","La cantidad debe ser mayor o igual que 1" , "error");
-			return;
-		} 	
-	
-	    let formData = new FormData();
-	    formData.append('id',id);
-	    formData.append('cant',cant);
-		$.ajax({
-			type: 'POST',
-			url: base_url + 'Tienda/addCarrito',
-			dataType: "json",
-			data: formData,
-			contentType: false,
-			processData: false,
-			async: false,
-			success: function(data) {
+        if (document.querySelector('#cant-product')) {
+            cant = document.querySelector('#cant-product').value;
+        }
+        if (this.getAttribute('pr')) {
+            cant = this.getAttribute('pr');
+        }
 
-				if (data.status) {
-				
-		            document.querySelector("#productosCarrito").innerHTML = data.htmlCarrito;                  
-		            const cants = document.querySelectorAll(".cantCarrito");
-			
-                     cants.forEach(element => {
-						element.setAttribute("data-notify",data.cantCarrito)
-					}); 
-					MostrarSuccess(nameProduct, "¡Se agrego al corrito!", "success");
-				} else {
-					//aqui se modifico
-					const cants = document.querySelectorAll(".cantCarrito");
-					cants.forEach(element => {
-						element.setAttribute("data-notify",data.cantCarrito)
-					}); 
-					MostrarAlertaAlert("Error", data.msg, "error");
+        if (isNaN(cant) || cant < 1) {
+            MostrarAlertaAlert("Error", "La cantidad debe ser mayor o igual que 1", "error");
+            return;
+        }
 
-				}
-				return false;
-			}
-		})	
-	    
-	});
+        let formData = new FormData();
+        formData.append('id', id);
+        formData.append('cant', cant);
+        $.ajax({
+            type: 'POST',
+            url: base_url + 'Tienda/addCarrito',
+            dataType: "json",
+            data: formData,
+            contentType: false,
+            processData: false,
+            async: false,
+            success: function(data) {
+
+                if (data.status) {
+
+                    document.querySelector("#productosCarrito").innerHTML = data.htmlCarrito;
+                    const cants = document.querySelectorAll(".cantCarrito");
+
+                    cants.forEach(element => {
+                        element.setAttribute("data-notify", data.cantCarrito)
+                    });
+                    MostrarSuccess(nameProduct, "¡Se agrego al corrito!", "success");
+                } else {
+                    //aqui se modifico
+                    const cants = document.querySelectorAll(".cantCarrito");
+                    cants.forEach(element => {
+                        element.setAttribute("data-notify", data.cantCarrito)
+                    });
+                    MostrarAlertaAlert("Error", data.msg, "error");
+
+                }
+                return false;
+            }
+        })
+
+    });
 });
 
-$('.js-pscroll').each(function(){
-	$(this).css('position','relative');
-	$(this).css('overflow','hidden');
-	var ps = new PerfectScrollbar(this, {
-		wheelSpeed: 1,
-		scrollingThreshold: 1000,
-		wheelPropagation: false,
-	});
+$('.js-pscroll').each(function() {
+    $(this).css('position', 'relative');
+    $(this).css('overflow', 'hidden');
+    var ps = new PerfectScrollbar(this, {
+        wheelSpeed: 1,
+        scrollingThreshold: 1000,
+        wheelPropagation: false,
+    });
 
-	$(window).on('resize', function(){
-		ps.update();
-	})
+    $(window).on('resize', function() {
+        ps.update();
+    })
 });
 
 
 /*==================================================================
 [ +/- num product ] aumentar o disminuir cantidad de productos del carrito*/
-$('.btn-num-product-down').on('click', function(){
+$('.btn-num-product-down').on('click', function() {
     let numProduct = Number($(this).next().val());
     let idpr = this.getAttribute('idpr');
-    if(numProduct > 1) $(this).next().val(numProduct - 1);
+    if (numProduct > 1) $(this).next().val(numProduct - 1);
     let cant = $(this).next().val();
-    if(idpr != null){
-    	fntUpdateCant(idpr,cant);
+    if (idpr != null) {
+        fntUpdateCant(idpr, cant);
     }
 });
 
-$('.btn-num-product-up').on('click', function(){
+$('.btn-num-product-up').on('click', function() {
     let numProduct = Number($(this).prev().val());
     let idpr = this.getAttribute('idpr');
     $(this).prev().val(numProduct + 1);
     let cant = $(this).prev().val();
-	if(idpr != null){
-    	fntUpdateCant(idpr,cant);
+    if (idpr != null) {
+        fntUpdateCant(idpr, cant);
     }
 });
 
 //Actualizar producto
-if(document.querySelector(".num-product")){
-	let inputCant = document.querySelectorAll(".num-product");
-	inputCant.forEach(function(inputCant) {
-		inputCant.addEventListener('keyup', function(){
-			let idpr = this.getAttribute('idpr');
-			let cant = this.value;
-			if(idpr != null){
-		    	fntUpdateCant(idpr,cant);
-		    }
-		});
-	});
+if (document.querySelector(".num-product")) {
+    let inputCant = document.querySelectorAll(".num-product");
+    inputCant.forEach(function(inputCant) {
+        inputCant.addEventListener('keyup', function() {
+            let idpr = this.getAttribute('idpr');
+            let cant = this.value;
+            if (idpr != null) {
+                fntUpdateCant(idpr, cant);
+            }
+        });
+    });
 }
 
 //registro de clientes
-if(document.querySelector("#formRegister")){
+if (document.querySelector("#formRegister")) {
     let formRegister = document.querySelector("#formRegister");
-	let base_url = 'http://localhost/Tienda-online/';
+    let base_url = 'http://localhost/Tienda-online/';
     formRegister.onsubmit = function(e) {
         e.preventDefault();
         let strNombre = document.querySelector('#txtNombre').value;
@@ -166,393 +166,449 @@ if(document.querySelector("#formRegister")){
         let strEmail = document.querySelector('#txtEmailCliente').value;
         let intTelefono = document.querySelector('#txtTelefono').value;
 
-        if(strApellido == '' || strNombre == '' || strEmail == '' || intTelefono == '' )
-        {
-            swal("Atención", "Todos los campos son obligatorios." , "error");
+        if (strApellido == '' || strNombre == '' || strEmail == '' || intTelefono == '') {
+            swal("Atención", "Todos los campos son obligatorios.", "error");
             return false;
         }
 
         let elementsValid = document.getElementsByClassName("valid");
-        for (let i = 0; i < elementsValid.length; i++) { 
-            if(elementsValid[i].classList.contains('is-invalid')) { 
-                MostrarAlertaAlert("Atención", "Por favor verifique los campos en rojo." , "error");
+        for (let i = 0; i < elementsValid.length; i++) {
+            if (elementsValid[i].classList.contains('is-invalid')) {
+                MostrarAlertaAlert("Atención", "Por favor verifique los campos en rojo.", "error");
                 return false;
-            } 
-        } 
+            }
+        }
         divLoading.style.display = "flex";
         let formData = new FormData(formRegister);
 
-		$.ajax({
-			type: 'POST',
-			url: base_url + 'Tienda/registro',
-			dataType: "json",
-			data: formData,
-			contentType: false,
-			processData: false,
-			async: false,
-			success: function(data) {
+        $.ajax({
+            type: 'POST',
+            url: base_url + 'Tienda/registro',
+            dataType: "json",
+            data: formData,
+            contentType: false,
+            processData: false,
+            async: false,
+            success: function(data) {
 
-				if(data.status)
-                {
+                if (data.status) {
                     window.location.reload(false);
-                }else{
-                    MostrarAlertaAlert("Error", data.msg , "error");
+                } else {
+                    MostrarAlertaAlert("Error", data.msg, "error");
                 }
-				divLoading.style.display = "none";
-				return false;
-			}
-		})
+                divLoading.style.display = "none";
+                return false;
+            }
+        })
     }
 }
 //metodo de pago
-if(document.querySelector(".methodpago")){
+if (document.querySelector(".methodpago")) {
 
-	let base_url = 'http://localhost/Tienda-online/';
-	let optmetodo = document.querySelectorAll(".methodpago");
+    let base_url = 'http://localhost/Tienda-online/';
+    let optmetodo = document.querySelectorAll(".methodpago");
     optmetodo.forEach(function(optmetodo) {
-		document.querySelector("#divMP").classList.add("notblock");
-        optmetodo.addEventListener('click', function(){
-			if(this.value == "Paypal"){
-        		document.querySelector("#divpaypal").classList.remove("notblock");
-        		document.querySelector("#divtipopago").classList.add("notblock");
-				document.querySelector("#divMP").classList.add("notblock");
-        	}else if(this.value == "Mp"){
-				document.querySelector("#divMP").classList.remove("notblock");
-        		document.querySelector("#divtipopago").classList.add("notblock");
-				document.querySelector("#divpaypal").classList.add("notblock");
+        document.querySelector("#divMP").classList.add("notblock");
+        optmetodo.addEventListener('click', function() {
+            if (this.value == "Paypal") {
+                document.querySelector("#divpaypal").classList.remove("notblock");
+                document.querySelector("#divtipopago").classList.add("notblock");
+                document.querySelector("#divMP").classList.add("notblock");
+            } else if (this.value == "Mp") {
+                document.querySelector("#divMP").classList.remove("notblock");
+                document.querySelector("#divtipopago").classList.add("notblock");
+                document.querySelector("#divpaypal").classList.add("notblock");
 
-				let dir = document.querySelector("#txtDireccion").value;
-				let ciudad = document.querySelector("#txtCiudad").value;
-				let formData = new FormData();
-				formData.append('dir',dir);
-				formData.append('ciudad',ciudad);
-		
-				$.ajax({
-					type: 'POST',
-					url: base_url + 'Tienda/direccion',
-					dataType: "json",
-					data: formData,
-					contentType: false,
-					processData: false,
-					async: false,
-					success: function(data){
-						
-					}});
-			}else{
-				document.querySelector("#divtipopago").classList.remove("notblock");
-        		document.querySelector("#divpaypal").classList.add("notblock");
-				document.querySelector("#divMP").classList.add("notblock");
-        	}
+                let dir = document.querySelector("#txtDireccion").value;
+                let ciudad = document.querySelector("#txtCiudad").value;
+                let formData = new FormData();
+                formData.append('dir', dir);
+                formData.append('ciudad', ciudad);
+
+                $.ajax({
+                    type: 'POST',
+                    url: base_url + 'Tienda/direccion',
+                    dataType: "json",
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    async: false,
+                    success: function(data) {
+
+                    }
+                });
+            } else {
+                document.querySelector("#divtipopago").classList.remove("notblock");
+                document.querySelector("#divpaypal").classList.add("notblock");
+                document.querySelector("#divMP").classList.add("notblock");
+            }
         });
     });
 }
 
 //eliminar productos del carrito modal
-function fntdelItem(element){
-	//Option 1 = Modal
-	let base_url = 'http://localhost/Tienda-online/';
-	//Option 2 = Vista Carrito
-	let option = element.getAttribute("op");
-	let idpr = element.getAttribute("idpr");
-	if(option == 1 || option == 2 ){
+function fntdelItem(element) {
+    //Option 1 = Modal
+    let base_url = 'http://localhost/Tienda-online/';
+    //Option 2 = Vista Carrito
+    let option = element.getAttribute("op");
+    let idpr = element.getAttribute("idpr");
+    if (option == 1 || option == 2) {
 
-	    let formData = new FormData();
-	    formData.append('id',idpr);
-	    formData.append('option',option);
+        let formData = new FormData();
+        formData.append('id', idpr);
+        formData.append('option', option);
 
-		$.ajax({
-			type: 'POST',
-			url: base_url + 'Tienda/delCarrito',
-			dataType: "json",
-			data: formData,
-			contentType: false,
-			processData: false,
-			async: false,
-			success: function(data) {
+        $.ajax({
+            type: 'POST',
+            url: base_url + 'Tienda/delCarrito',
+            dataType: "json",
+            data: formData,
+            contentType: false,
+            processData: false,
+            async: false,
+            success: function(data) {
 
-				if(data.status){			
-			
-	        		if(option == 1){
+                if (data.status) {
 
-			            document.querySelector("#productosCarrito").innerHTML = data.htmlCarrito;
-					
-			            const cants = document.querySelectorAll(".cantCarrito");
-						cants.forEach(element => {
-							element.setAttribute("data-notify",data.cantCarrito)
-						});
+                    if (option == 1) {
 
-	        		}else{
-	        			element.parentNode.parentNode.remove();
-	        			document.querySelector("#subTotalCompra").innerHTML = data.subTotal;
-						document.querySelector("#subTotalCompra2").innerHTML = data.subTotal2;
-	        			document.querySelector("#totalCompra").innerHTML = data.total;				
-	        			if(document.querySelectorAll("#tblCarrito tr").length == 1){
-	            			window.location.href = base_url;
-	            		}
-	        		}
-					MostrarSuccess("Atención", "¡Se Eliminó de la categoría!", "success");
-	        	}else{
-					MostrarAlertaAlert("Error", data.msg, "error");
-	        	}				
-				return false;
-			}
-		})	   
-	}
+                        document.querySelector("#productosCarrito").innerHTML = data.htmlCarrito;
+
+                        const cants = document.querySelectorAll(".cantCarrito");
+                        cants.forEach(element => {
+                            element.setAttribute("data-notify", data.cantCarrito)
+                        });
+
+                    } else {
+                        element.parentNode.parentNode.remove();
+                        document.querySelector("#subTotalCompra").innerHTML = data.subTotal;
+                        document.querySelector("#subTotalCompra2").innerHTML = data.subTotal2;
+                        document.querySelector("#totalCompra").innerHTML = data.total;
+                        if (document.querySelectorAll("#tblCarrito tr").length == 1) {
+                            window.location.href = base_url;
+                        }
+                    }
+                    MostrarSuccess("Atención", "¡Se Eliminó de la categoría!", "success");
+                } else {
+                    MostrarAlertaAlert("Error", data.msg, "error");
+                }
+                return false;
+            }
+        })
+    }
 }
 
 //actualizar la cantidad de producto en el carrito
-function fntUpdateCant(pro,cant){
-	let base_url = 'http://localhost/Tienda-online/';
-	if(cant <= 0){
-		document.querySelector("#btnComprar").classList.add("notblock");
-	}else{
-		document.querySelector("#btnComprar").classList.remove("notblock");	
-	   
-	    let formData = new FormData();
-	    formData.append('id',pro);    
-	   	formData.append('cantidad',cant);
-		   $.ajax({
-			type: 'POST',
-			url: base_url + 'Tienda/updCarrito',
-			dataType: "json",
-			data: formData,
-			contentType: false,
-			processData: false,
-			async: false,
-			success: function(data) {
+function fntUpdateCant(pro, cant) {
+    let base_url = 'http://localhost/Tienda-online/';
+    if (cant <= 0) {
+        document.querySelector("#btnComprar").classList.add("notblock");
+    } else {
+        document.querySelector("#btnComprar").classList.remove("notblock");
 
-				if (data.status) {
+        let formData = new FormData();
+        formData.append('id', pro);
+        formData.append('cantidad', cant);
+        $.ajax({
+            type: 'POST',
+            url: base_url + 'Tienda/updCarrito',
+            dataType: "json",
+            data: formData,
+            contentType: false,
+            processData: false,
+            async: false,
+            success: function(data) {
+
+                if (data.status) {
                     let colSubtotal = document.getElementsByClassName(pro)[0];
-	    			 colSubtotal.cells[4].textContent = data.totalProducto;
-					 document.querySelector("#subTotalCompra2").innerHTML = data.subTotal2;
-	    			 document.querySelector("#subTotalCompra").innerHTML = data.subTotal;			
-	    			document.querySelector("#totalCompra").innerHTML = data.total;		
-					MostrarSuccess("Atencion", data.post, "success");
-				}else{
-					MostrarAlertaAlert("Error", data.msg, "error");
-				}
+                    colSubtotal.cells[4].textContent = data.totalProducto;
+                    document.querySelector("#subTotalCompra2").innerHTML = data.subTotal2;
+                    document.querySelector("#subTotalCompra").innerHTML = data.subTotal;
+                    document.querySelector("#totalCompra").innerHTML = data.total;
+                    MostrarSuccess("Atencion", data.post, "success");
+                } else {
+                    MostrarAlertaAlert("Error", data.msg, "error");
+                }
 
-			}
-		});
-	  
-	}
-	return false;
+            }
+        });
+
+    }
+    return false;
 }
 
-if(document.querySelector("#txtDireccion")){
-	let direccion = document.querySelector("#txtDireccion");
-	direccion.addEventListener('keyup', function(){
-		let dir = this.value;
-		fntViewPago();
-	});
+if (document.querySelector("#txtDireccion")) {
+    let direccion = document.querySelector("#txtDireccion");
+    direccion.addEventListener('keyup', function() {
+        let dir = this.value;
+        fntViewPago();
+    });
 }
 
-if(document.querySelector("#txtCiudad")){
-	let ciudad = document.querySelector("#txtCiudad");
-	ciudad.addEventListener('keyup', function(){
-		let c = this.value;
-		fntViewPago();
-	});
+if (document.querySelector("#txtCiudad")) {
+    let ciudad = document.querySelector("#txtCiudad");
+    ciudad.addEventListener('keyup', function() {
+        let c = this.value;
+        fntViewPago();
+    });
 }
 
-if(document.querySelector("#condiciones")){
-	let opt = document.querySelector("#condiciones");
-	opt.addEventListener('click', function(){
-		let opcion = this.checked;
-		if(opcion){
-			document.querySelector('#optMetodoPago').classList.remove("notblock");
-		}else{
-			document.querySelector('#optMetodoPago').classList.add("notblock");
-		}
-	});
+if (document.querySelector("#condiciones")) {
+    let opt = document.querySelector("#condiciones");
+    opt.addEventListener('click', function() {
+        let opcion = this.checked;
+        if (opcion) {
+            document.querySelector('#optMetodoPago').classList.remove("notblock");
+        } else {
+            document.querySelector('#optMetodoPago').classList.add("notblock");
+        }
+    });
 }
 
-function fntViewPago(){
-	let direccion = document.querySelector("#txtDireccion").value;
-	let ciudad = document.querySelector("#txtCiudad").value;
-	if(direccion == "" || ciudad == ""){
-		document.querySelector('#divMetodoPago').classList.add("notblock");
-	}else{
-		document.querySelector('#divMetodoPago').classList.remove("notblock");
-	}
+function fntViewPago() {
+    let direccion = document.querySelector("#txtDireccion").value;
+    let ciudad = document.querySelector("#txtCiudad").value;
+    if (direccion == "" || ciudad == "") {
+        document.querySelector('#divMetodoPago').classList.add("notblock");
+    } else {
+        document.querySelector('#divMetodoPago').classList.remove("notblock");
+    }
 }
 
 //comprar contra entrega
-if(document.querySelector("#btnComprar")){
-	let btnPago = document.querySelector("#btnComprar");
-	let base_url = 'http://localhost/Tienda-online/';
-	btnPago.addEventListener('click',function() { 
+if (document.querySelector("#btnComprar")) {
+    let btnPago = document.querySelector("#btnComprar");
+    let base_url = 'http://localhost/Tienda-online/';
+    btnPago.addEventListener('click', function() {
 
-		let dir = document.querySelector("#txtDireccion").value;
-	    let ciudad = document.querySelector("#txtCiudad").value;
-	    let inttipopago = document.querySelector("#listtipopago").value; 
+        let dir = document.querySelector("#txtDireccion").value;
+        let ciudad = document.querySelector("#txtCiudad").value;
+        let inttipopago = document.querySelector("#listtipopago").value;
 
-	    if( txtDireccion == "" || txtCiudad == "" || inttipopago =="" ){
+        if (txtDireccion == "" || txtCiudad == "" || inttipopago == "") {
 
-			MostrarAlertaAlert("", "Complete datos de envío" , "error");
-			return;
-		}else{
-			
-			let formData = new FormData();
-		    formData.append('direccion',dir);    
-		   	formData.append('ciudad',ciudad);
-			formData.append('inttipopago',inttipopago);
+            MostrarAlertaAlert("", "Complete datos de envío", "error");
+            return;
+        } else {
+
+            let formData = new FormData();
+            formData.append('direccion', dir);
+            formData.append('ciudad', ciudad);
+            formData.append('inttipopago', inttipopago);
             divLoading.style.display = "flex",
-			$.ajax({
-				
-				type: 'POST',
-				url: base_url + 'Tienda/procesarVenta',
-				dataType: "json",
-				data: formData,
-				contentType: false,
-				processData: false,
-				async: false,
-				success: function(data) {
-	
-					if(data.status){						
-						window.location = base_url+ "Tienda/confirmarpedido/";
-					}else{
-						MostrarAlertaAlert("", data.msg , "error");
-						divLoading.style.display = "none";
-					}
-				}
-			});				  
-            return false;		
-		}
+                $.ajax({
 
-	},false);
+                    type: 'POST',
+                    url: base_url + 'Tienda/procesarVenta',
+                    dataType: "json",
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    async: false,
+                    success: function(data) {
+
+                        if (data.status) {
+                            window.location = base_url + "Tienda/confirmarpedido/";
+                        } else {
+                            MostrarAlertaAlert("", data.msg, "error");
+                            divLoading.style.display = "none";
+                        }
+                    }
+                });
+            return false;
+        }
+
+    }, false);
 }
 //suscripcion
-if(document.querySelector("#frmSuscripcion")){
-	let frmSuscripcion = document.querySelector("#frmSuscripcion");
-	let base_url = 'http://localhost/Tienda-online/';
-	frmSuscripcion.addEventListener('submit',function(e) { 
-		e.preventDefault();
+if (document.querySelector("#frmSuscripcion")) {
+    let frmSuscripcion = document.querySelector("#frmSuscripcion");
+    let base_url = 'http://localhost/Tienda-online/';
+    frmSuscripcion.addEventListener('submit', function(e) {
+        e.preventDefault();
 
-		let nombre = document.querySelector("#nombreSuscripcion").value;
-		let email = document.querySelector("#emailSuscripcion").value;
+        let nombre = document.querySelector("#nombreSuscripcion").value;
+        let email = document.querySelector("#emailSuscripcion").value;
 
-		if(nombre == ""){
-			MostrarAlertaAlert("", "El nombre es obligatorio" ,"error");
-			return false;
-		}
+        if (nombre == "") {
+            MostrarAlertaAlert("", "El nombre es obligatorio", "error");
+            return false;
+        }
 
-		if(!fntEmailValidate(email)){
-			MostrarAlertaAlert("", "El email no es válido." ,"error");
-			return false;
-		}			
-		divLoading.style.display = "flex";
-		
-		let formData = new FormData(frmSuscripcion);
-		$.ajax({
-				
-			type: 'POST',
-			url: base_url + 'Tienda/suscripcion',
-			dataType: "json",
-			data: formData,
-			contentType: false,
-			processData: false,
-			async: false,
-			success: function(data) {
+        if (!fntEmailValidate(email)) {
+            MostrarAlertaAlert("", "El email no es válido.", "error");
+            return false;
+        }
+        divLoading.style.display = "flex";
 
-				if(data.status){	
+        let formData = new FormData(frmSuscripcion);
+        $.ajax({
 
-					MostrarSuccess("", data.msg , "success");				
-					document.querySelector("#frmSuscripcion").reset();
-				}else{
-					MostrarAlertaAlert("", data.msg , "error");
-					
-				}
-				divLoading.style.display = "none";
-			}
-			
-		});				  
-		return false;	
-	},false);
+            type: 'POST',
+            url: base_url + 'Tienda/suscripcion',
+            dataType: "json",
+            data: formData,
+            contentType: false,
+            processData: false,
+            async: false,
+            success: function(data) {
+
+                if (data.status) {
+
+                    MostrarSuccess("", data.msg, "success");
+                    document.querySelector("#frmSuscripcion").reset();
+                } else {
+                    MostrarAlertaAlert("", data.msg, "error");
+
+                }
+                divLoading.style.display = "none";
+            }
+
+        });
+        return false;
+    }, false);
 }
 
-if(document.querySelector("#frmContacto")){
-	let frmContacto = document.querySelector("#frmContacto");
-	let base_url = 'http://localhost/Tienda-online/';
-	frmContacto.addEventListener('submit',function(e) { 
-		e.preventDefault();
+if (document.querySelector("#frmContacto")) {
+    let frmContacto = document.querySelector("#frmContacto");
+    let base_url = 'http://localhost/Tienda-online/';
+    frmContacto.addEventListener('submit', function(e) {
+        e.preventDefault();
 
-		let nombre = document.querySelector("#nombreContacto").value;
-		let email = document.querySelector("#emailContacto").value;
-		let mensaje = document.querySelector("#mensaje").value;
+        let nombre = document.querySelector("#nombreContacto").value;
+        let email = document.querySelector("#emailContacto").value;
+        let mensaje = document.querySelector("#mensaje").value;
 
-		if(nombre == ""){
-			MostrarAlertaAlert("", "El nombre es obligatorio" ,"error");
-			return false;
-		}
+        if (nombre == "") {
+            MostrarAlertaAlert("", "El nombre es obligatorio", "error");
+            return false;
+        }
 
-		if(!fntEmailValidate(email)){
-			MostrarAlertaAlert("", "El email no es válido." ,"error");
-			return false;
-		}
+        if (!fntEmailValidate(email)) {
+            MostrarAlertaAlert("", "El email no es válido.", "error");
+            return false;
+        }
 
-		if(mensaje == ""){
-			MostrarAlertaAlert("", "Por favor escribe el mensaje." ,"error");
-			return false;
-		}	
-		
-		divLoading.style.display = "flex";		
-		let formData = new FormData(frmContacto);
-		$.ajax({
-				
-			type: 'POST',
-			url: base_url + 'Tienda/contacto',
-			dataType: "json",
-			data: formData,
-			contentType: false,
-			processData: false,
-			async: false,
-			success: function(data) {
+        if (mensaje == "") {
+            MostrarAlertaAlert("", "Por favor escribe el mensaje.", "error");
+            return false;
+        }
 
-				if(data.status){	
+        divLoading.style.display = "flex";
+        let formData = new FormData(frmContacto);
+        $.ajax({
 
-					MostrarSuccess("", data.msg , "success");				
-					document.querySelector("#frmContacto").reset();
-				}else{
-					MostrarAlertaAlert("", data.msg , "error");
-					
-				}
-				divLoading.style.display = "none";
-			}
-			
-			
-		});	
-		return false;		   	
+            type: 'POST',
+            url: base_url + 'Tienda/contacto',
+            dataType: "json",
+            data: formData,
+            contentType: false,
+            processData: false,
+            async: false,
+            success: function(data) {
 
-	},false);
+                if (data.status) {
+
+                    MostrarSuccess("", data.msg, "success");
+                    document.querySelector("#frmContacto").reset();
+                } else {
+                    MostrarAlertaAlert("", data.msg, "error");
+
+                }
+                divLoading.style.display = "none";
+            }
+
+
+        });
+        return false;
+
+    }, false);
 }
 
-function MostrarAlertaAlert(title, text, icon)
-  {  
-        Swal.fire({
-            title,
-            text,
-            icon                      
-         });         
-		
-  }
-function MostrarAlertaSuccess(title, text, icon)
-  {  
-        Swal.fire({
-            title,
-            text,
-            icon                      
-         });  
-		  location.reload();         
-        
-  }
-  function MostrarSuccess(title, text, icon)
-  {  
-        Swal.fire({
-            title,
-            text,
-            icon                      
-         });  
-		        
-        
-  }
+function closeModal() {
+    // cerrar el modal
+    $('#myModal').modal('hide');
+    $cookie_name = 'modal_viewed';
+    if (!isset($_COOKIE[$cookie_name])) {
+        setcookie($cookie_name, 'true', time() + 3600, '/');
+    }
+    // establecer una cookie para indicar que el usuario ya ha visto el modal
+
+}
+
+// Get the modal
+var modal = document.getElementById("myModal");
+
+// Get the close button
+var closeButton = document.getElementsByClassName("#close")[0];
+
+// Set the cookie name
+var cookieName = "modalShown";
+
+// Check if the cookie exists
+if (getCookie(cookieName) === "") {
+    // Set a timeout for showing the modal
+    setTimeout(function() {
+        modal.style.display = "block";
+    }, 3000);
+}
+
+// When the user clicks on the close button, set the cookie and hide the modal
+closeButton.onclick = function() {
+    setCookie(cookieName, "true", 30);
+    modal.style.display = "none";
+}
+
+// Function to set a cookie
+function setCookie(name, value, days) {
+    var expires = "";
+    if (days) {
+        var date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = "; expires=" + date.toUTCString();
+    }
+    document.cookie = name + "=" + (value || "") + expires + "; path=/";
+}
+
+// Function to get a cookie
+function getCookie(name) {
+    var nameEQ = name + "=";
+    var ca = document.cookie.split(';');
+    for (var i = 0; i < ca.length; i++) {
+        var c = ca[i];
+        while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+        if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+    }
+    return "";
+}
+
+
+function MostrarAlertaAlert(title, text, icon) {
+    Swal.fire({
+        title,
+        text,
+        icon
+    });
+
+}
+
+function MostrarAlertaSuccess(title, text, icon) {
+    Swal.fire({
+        title,
+        text,
+        icon
+    });
+    location.reload();
+
+}
+
+function MostrarSuccess(title, text, icon) {
+    Swal.fire({
+        title,
+        text,
+        icon
+    });
+
+
+}

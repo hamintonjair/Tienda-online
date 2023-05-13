@@ -63,8 +63,6 @@ $route['contacto'] = 'contacto/Contact';
 $route['nosotros'] = 'nosotros/Acerca';
 $route['vista'] = 'tienda/Ver';
 $route['preguntas-frecuentes'] = 'tienda/Preguntas';
-
-
 /*administrador*/
 $route['login'] = 'login/Login';
 $route['dashboard'] = 'administrador/Dashboard';
@@ -95,7 +93,6 @@ $route['sucursales'] = 'sucursales/Sucursales';
 $route['paginas'] = 'paginas/Paginas';
 /**error */
 $route['error'] = 'error_Page/Error_page';
-
 
 $route['404_override'] = 'error_Page/Error_page';
 $route['translate_uri_dashes'] = FALSE;
