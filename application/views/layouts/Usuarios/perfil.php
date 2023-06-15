@@ -3,7 +3,7 @@
       <div class="row user">
         <div class="col-md-12">
           <div class="profile">
-            <div class="info"><img class="user-img" src="<?php echo base_url(); ?>assets/Template/Admin/images/admin.png">         
+            <div class="info"><img class="user-img" src="<?php echo base_url(); ?>assets/Template/Admin/images/logo.jpg">         
               <h4><?= $_SESSION['userData']->nombres. ' ' .$_SESSION['userData']->apellidos;?></h4>
               <p><?= $_SESSION['userData']->nombrerol;?></p>
             </div>

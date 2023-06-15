@@ -210,6 +210,8 @@ $carrito = "http://localhost/tienda-online/index.php/carrito";
 $pago =    "http://localhost/tienda-online/index.php/carrito/procesarpago";
 
 ?>
+
+<!-- traductor -->
     <div class="gtranslate_wrapper"></div>
     <script>
     window.gtranslateSettings = {
