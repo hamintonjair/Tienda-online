@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
         let formLogin = document.querySelector("#formLogin");
         formLogin.onsubmit = function(e) {
             e.preventDefault();
-      
+
             var strEmail = $('#txtEmail').val();
             var strPassword = $('#txtPassword').val();
 
@@ -173,12 +173,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-function MostrarAlerta(title, text,icon) {
+function MostrarAlerta(title, text, icon) {
     Swal.fire({
         title,
         text,
         icon
-       
+
 
     })
 }

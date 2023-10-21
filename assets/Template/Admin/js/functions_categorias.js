@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function() {
     //     e.preventDefault();
     $("#formCategoria").submit(function(e) {
         e.preventDefault();
-        let base_url = 'http://localhost/Tienda-online/';
+        let base_url = 'https://tienda-online-sitio.000webhostapp.com/';
         let formData = new FormData($("#formCategoria")[0]);
 
         $.ajax({
@@ -104,7 +104,7 @@ function VerCategoria() {
     var btnVerCategoria = document.querySelectorAll(".btnVerCategoria");
     btnVerCategoria.forEach(function(btnVerCategoria) {
         btnVerCategoria.addEventListener('click', function() {
-            let base_url = 'http://localhost/Tienda-online/';
+            let base_url = 'https://tienda-online-sitio.000webhostapp.com/';
             var idcategoria = this.getAttribute("us");
 
             $.ajax({
@@ -145,7 +145,7 @@ function VerCategoria() {
 //update categoria
 $(document).on("click", ".btnEditCategoria", function(e) {
     e.preventDefault();
-    let base_url = 'http://localhost/Tienda-online/';
+    let base_url = 'https://tienda-online-sitio.000webhostapp.com/';
     document.querySelector('#titleModal').innerHTML = "Actualizar Categoría";
     document.querySelector('.modal-header').classList.replace("headerRegister", "headerUpdate");
     document.querySelector('#btnActionForm').classList.replace("btn-primary", "btn-info");
@@ -206,7 +206,7 @@ $(document).on("click", ".btnEditCategoria", function(e) {
 /**Eliminar categorias */
 $(document).on("click", ".btnDelCategoria", function(e) {
     e.preventDefault();
-    let base_url = 'http://localhost/Tienda-online/';
+    let base_url = 'https://tienda-online-sitio.000webhostapp.com/';
     var id_delete = $(this).attr("rl");
 
     const swalWithBootstrapButtons = Swal.mixin({

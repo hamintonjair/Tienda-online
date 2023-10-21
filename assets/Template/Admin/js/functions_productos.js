@@ -53,8 +53,8 @@ window.addEventListener('load', function() {
                 success: function(datos) {
 
                     if (datos.status == true) {
-                      
-                        Mostrarr("Atención", datos.post, "success");                    
+
+                        Mostrarr("Atención", datos.post, "success");
                         document.querySelector("#idProducto").value = datos.idproducto.idproducto;
                         document.querySelector("#containerGallery").classList.remove("notblock");
 
@@ -62,7 +62,7 @@ window.addEventListener('load', function() {
                         MostrarAlertt("Error", datos.msg, "error");
                     };
                     divLoading.style.display = "none";
-                  
+
                 }
 
             });
@@ -145,7 +145,7 @@ function fntInputFile() {
     let inputUploadfile = document.querySelectorAll(".inputUploadfile");
     inputUploadfile.forEach(function(inputUploadfile) {
         inputUploadfile.addEventListener('change', function() {
-          
+
             let base_url = 'http://localhost/Tienda-online/';
             let idProducto = document.querySelector("#idProducto").value;
             let parentId = this.parentNode.getAttribute("id");
@@ -161,7 +161,7 @@ function fntInputFile() {
                     prevImg.innerHTML = "Archivo no válido";
                     uploadFoto.value = "";
                     return false;
-                } else {              
+                } else {
                     let objeto_url = nav.createObjectURL(this.files[0]);
                     prevImg.innerHTML = `<img class="loading" src="${base_url}assets/Template/Admin/images/loading.svg" >`;
                     let formData = new FormData($("#formProducto")[0]);
@@ -188,7 +188,7 @@ function fntInputFile() {
                             } else {
                                 MostrarAlertt("Oops...", data.msg, "info");
 
-                            }                       
+                            }
                         }
                     });
                 }
@@ -227,7 +227,7 @@ $(document).on("click", ".btnVerProducto", function(e) {
                 document.querySelector("#celCategoria").innerHTML = objProducto.categoria;
                 document.querySelector("#celStatus").innerHTML = estadoProducto;
                 document.querySelector("#celDescripcion").innerHTML = objProducto.descripcion;
-         
+
 
 
                 if (objProducto.images) {
@@ -310,97 +310,96 @@ $(document).on("click", ".btnEditProducto", function(e) {
 
 });
 
- /**Eliminar producto */
- $(document).on("click",".btnDelProducto", function(e){
+/**Eliminar producto */
+$(document).on("click", ".btnDelProducto", function(e) {
     e.preventDefault();
-      let base_url = 'http://localhost/Tienda-online/';
-      var id_delete = $(this).attr("rl");    
-      
-           const swalWithBootstrapButtons = Swal.mixin({
-               customClass: {
-               confirmButton: 'btn btn-success',
-               cancelButton: 'btn btn-danger'
-             },
-              buttonsStyling: false
-             })           
-                swalWithBootstrapButtons.fire({
-                 title: 'Eliminar Producto',
-                 text: "¿Realmente quiere eliminar el Producto?",
-                 icon: 'warning',
-                 showCancelButton: true,
-                 confirmButtonText: 'Si, Eliminar!',
-                 cancelButtonText: 'No, cancel!',
-                 reverseButtons: true
-            }).then((result) => {
-            if (result.isConfirmed) {
-     
-               $.ajax({
-                 url: base_url + 'Productos/delProducto/'+ id_delete,
-                 type: "post",
-                 dataType: "json",
-                 data: {
-                   id_delete: id_delete
-                       },                 
-                       success: function(data){
-                        if(data.status == true ){
-                            swalWithBootstrapButtons.fire(
-                              'Eliminado!',
-                               data.post,
-                               'success',
-                                 location.reload()
-                             );
-                        }else{
-                               swalWithBootstrapButtons.fire(
-                              'Cancelado!',
-                               data.msg,
-                               'error'
-                               );       
-                            }
-                         }
-                         
-                      });
-                    
-               } else if (
-                    /* Read more about handling dismissals below */
-                   result.dismiss === Swal.DismissReason.cancel
-                  ) {
-                      swalWithBootstrapButtons.fire(
-                      'Cancelado!',
-                     'El Producto no fue eliminado',
-                      'error'
-                     )
-                    }
-               })
-         });
+    let base_url = 'http://localhost/Tienda-online/';
+    var id_delete = $(this).attr("rl");
 
-//eliminar imagen
- function fntDelItem(element){
-            let nameImg = document.querySelector(element+' .btnDeleteImage').getAttribute("imgname");
-            let idProducto = document.querySelector("#idProducto").value;
-            let base_url = 'http://localhost/Tienda-online/';
-            let request = (window.XMLHttpRequest) ? new XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
-            let ajaxUrl = base_url+'/Productos/delFile'; 
-        
-            let formData = new FormData();
-            formData.append('idproducto',idProducto);
-            formData.append("file",nameImg);
-            request.open("POST",ajaxUrl,true);
-            request.send(formData);
-            request.onreadystatechange = function(){
-                if(request.readyState != 4) return;
-                if(request.status == 200){
-                    let objData = JSON.parse(request.responseText);
-                    if(objData.status)
-                    {
-                        let itemRemove = document.querySelector(element);
-                        itemRemove.parentNode.removeChild(itemRemove);
-                        Mostrarr("", objData.post , "success");
-                    }else{
-                        MostrarAlertt("", objData.msg , "error");
+    const swalWithBootstrapButtons = Swal.mixin({
+        customClass: {
+            confirmButton: 'btn btn-success',
+            cancelButton: 'btn btn-danger'
+        },
+        buttonsStyling: false
+    })
+    swalWithBootstrapButtons.fire({
+        title: 'Eliminar Producto',
+        text: "¿Realmente quiere eliminar el Producto?",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Si, Eliminar!',
+        cancelButtonText: 'No, cancel!',
+        reverseButtons: true
+    }).then((result) => {
+        if (result.isConfirmed) {
+
+            $.ajax({
+                url: base_url + 'Productos/delProducto/' + id_delete,
+                type: "post",
+                dataType: "json",
+                data: {
+                    id_delete: id_delete
+                },
+                success: function(data) {
+                    if (data.status == true) {
+                        swalWithBootstrapButtons.fire(
+                            'Eliminado!',
+                            data.post,
+                            'success',
+                            location.reload()
+                        );
+                    } else {
+                        swalWithBootstrapButtons.fire(
+                            'Cancelado!',
+                            data.msg,
+                            'error'
+                        );
                     }
                 }
+
+            });
+
+        } else if (
+            /* Read more about handling dismissals below */
+            result.dismiss === Swal.DismissReason.cancel
+        ) {
+            swalWithBootstrapButtons.fire(
+                'Cancelado!',
+                'El Producto no fue eliminado',
+                'error'
+            )
+        }
+    })
+});
+
+//eliminar imagen
+function fntDelItem(element) {
+    let nameImg = document.querySelector(element + ' .btnDeleteImage').getAttribute("imgname");
+    let idProducto = document.querySelector("#idProducto").value;
+    let base_url = 'http://localhost/Tienda-online/';
+    let request = (window.XMLHttpRequest) ? new XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
+    let ajaxUrl = base_url + '/Productos/delFile';
+
+    let formData = new FormData();
+    formData.append('idproducto', idProducto);
+    formData.append("file", nameImg);
+    request.open("POST", ajaxUrl, true);
+    request.send(formData);
+    request.onreadystatechange = function() {
+        if (request.readyState != 4) return;
+        if (request.status == 200) {
+            let objData = JSON.parse(request.responseText);
+            if (objData.status) {
+                let itemRemove = document.querySelector(element);
+                itemRemove.parentNode.removeChild(itemRemove);
+                Mostrarr("", objData.post, "success");
+            } else {
+                MostrarAlertt("", objData.msg, "error");
             }
         }
+    }
+}
 
 function fntBarcode() {
     let codigo = document.querySelector('#txtCodigo').value;
@@ -431,7 +430,7 @@ function openModalProductos() {
     $('#modalFormProductos').modal('show');
 }
 
-function btnActionCancelar(){
+function btnActionCancelar() {
     location.reload();
 }
 
@@ -445,7 +444,7 @@ function MostrarAlertt(title, text, icon) {
         icon,
 
     });
-   
+
 }
 
 function Mostrarr(title, text, icon) {

@@ -96,7 +96,7 @@
 				</td>
 			</tr>
 			<tr>
-				<td style="text-center;">
+			<td style="text-align: center;">
 					<p>Datos del contacto.</p>
 					<p>Nombre: <strong><?= $nombreUsuario; ?></strong></p>
 					<p>Email: <strong><?= $emailC; ?></strong></p>

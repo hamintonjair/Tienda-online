@@ -1,11 +1,11 @@
-function openModalConfiguracion(){     
-  
-    $('#modalFormConfiguracion').modal('show');  
+function openModalConfiguracion() {
+
+    $('#modalFormConfiguracion').modal('show');
 }
 var divLoading = document.querySelector("#divLoading");
-  //Insert configuracion
+//Insert configuracion
 
-  document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function() {
 
     if (document.querySelector("#foto2")) {
         var foto2 = document.querySelector("#foto2");
@@ -60,44 +60,43 @@ var divLoading = document.querySelector("#divLoading");
         document.querySelector('#img').remove();
     }
 
-  (function($){    
-    $("#formConfiguracion").submit(function(e){
-              e.preventDefault();
-        let base_url = 'http://localhost/Tienda-online/';
-           let formConfiguracion = document.querySelector("#formConfiguracion");
+    (function($) {
+        $("#formConfiguracion").submit(function(e) {
+            e.preventDefault();
+            let base_url = 'http://localhost/Tienda-online/';
+            let formConfiguracion = document.querySelector("#formConfiguracion");
 
-            var Nombre          = $('#Nombre').val();
-            var Direccion       = $('#Direccion').val();
-            var Telefono        = $('#Telefono').val();
-            var Whatsapp        = $('#Whatsapp').val();           
-            var EmailEmpresa    = $('#EmailEmpresa').val();         
-            var EmailPedido     = $('#EmailPedido').val(); 
+            var Nombre = $('#Nombre').val();
+            var Direccion = $('#Direccion').val();
+            var Telefono = $('#Telefono').val();
+            var Whatsapp = $('#Whatsapp').val();
+            var EmailEmpresa = $('#EmailEmpresa').val();
+            var EmailPedido = $('#EmailPedido').val();
             var EmailSucripcion = $('#EmailSucripcion').val();
-            var EmailContacto   = $('#EmailContacto').val();
-            var EmailRemitente  = $('#EmailRemitente').val();                   
-            var Remitente       = $('#Remitente').val();         
-            var Descripcion     = $('#Descripcion').val();
-            var NombreTienda    = $('#NombreTienda').val();           
-            var CostoEnvio      = $('#CostoEnvio').val(); 
-            var costo_envioP      = $('#costo_envioP').val();         
-            var Facebook        = $('#Facebook').val();                     
-            var idClientePaypal = $('#idClientePaypal').val();           
-            var SecretPaypal    = $('#SecretPaypal').val();   
-            var PublicKey = $('#PublicKey').val();           
-            var AccessToken    = $('#AccessToken').val();         
-           
-  
-            if(Nombre == '' || Direccion == '' || Telefono == '' || Whatsapp == '' || EmailEmpresa == '' 
-            || EmailPedido == '' || EmailSucripcion == '' || EmailContacto == '' || EmailRemitente == ''
-             || Remitente == '' || Descripcion == '' || NombreTienda == '' || CostoEnvio == '' 
-             || costo_envioP == '' || Facebook == '' || idClientePaypal == '' || SecretPaypal == '' || PublicKey == ''
-             || AccessToken == '')
-            {
-              alertError("Error", "Todos los campos son obligatorios.", "error");
+            var EmailContacto = $('#EmailContacto').val();
+            var EmailRemitente = $('#EmailRemitente').val();
+            var Remitente = $('#Remitente').val();
+            var Descripcion = $('#Descripcion').val();
+            var NombreTienda = $('#NombreTienda').val();
+            var CostoEnvio = $('#CostoEnvio').val();
+            var costo_envioP = $('#costo_envioP').val();
+            var Facebook = $('#Facebook').val();
+            var idClientePaypal = $('#idClientePaypal').val();
+            var SecretPaypal = $('#SecretPaypal').val();
+            var PublicKey = $('#PublicKey').val();
+            var AccessToken = $('#AccessToken').val();
+
+
+            if (Nombre == '' || Direccion == '' || Telefono == '' || Whatsapp == '' || EmailEmpresa == '' ||
+                EmailPedido == '' || EmailSucripcion == '' || EmailContacto == '' || EmailRemitente == '' ||
+                Remitente == '' || Descripcion == '' || NombreTienda == '' || CostoEnvio == '' ||
+                costo_envioP == '' || Facebook == '' || idClientePaypal == '' || SecretPaypal == '' || PublicKey == '' ||
+                AccessToken == '') {
+                alertError("Error", "Todos los campos son obligatorios.", "error");
                 return false;
-            } 
+            }
             divLoading.style.display = "flex";
-            let formData = new FormData(formConfiguracion);    
+            let formData = new FormData(formConfiguracion);
             $.ajax({
                 type: 'POST',
                 url: base_url + 'Configuracion/putConfiguracion',
@@ -106,52 +105,48 @@ var divLoading = document.querySelector("#divLoading");
                 contentType: false,
                 processData: false,
                 async: false,
-                success:function(dato)
-                {                   
-                    if(dato.status == false){
-                      alertError("Oops...",dato.msg, "info");                     
-                      return
-                      
-                    }else{  
-                        $('#modalFormConfiguracion').modal('show'); 
-                        MostrarAlert("Atención",dato.post, "success");  
-                    }                                   
-                },
-                error: function()
-                {             
-                  alertError("Error!","Los datos no pudieron ser ingresados", "error");                     
-                
-                },
-               
-            })
-                divLoading.style.display = "none";                      
-          });   
-     })(jQuery)  
- 
- }, false);
+                success: function(dato) {
+                    if (dato.status == false) {
+                        alertError("Oops...", dato.msg, "info");
+                        return
 
- function btnActionCancelar(){
-    
-  location.reload();
- }
-function alertError(title, text, icon)
- {
-           Swal.fire({
-           title,
-           text,
-           icon,    
-           })
-          
- }
-     
- function MostrarAlert(title, text, icon)
-{      
-        Swal.fire({
-           title,
-           text,
-           icon,    
-           })
-        location.reload(),           
-       $('#modalFormConfiguracion').modal('hide');  
- }
-  
+                    } else {
+                        $('#modalFormConfiguracion').modal('show');
+                        MostrarAlert("Atención", dato.post, "success");
+                    }
+                },
+                error: function() {
+                    alertError("Error!", "Los datos no pudieron ser ingresados", "error");
+
+                },
+
+            })
+            divLoading.style.display = "none";
+        });
+    })(jQuery)
+
+}, false);
+
+function btnActionCancelar() {
+
+    location.reload();
+}
+
+function alertError(title, text, icon) {
+    Swal.fire({
+        title,
+        text,
+        icon,
+    })
+
+}
+
+function MostrarAlert(title, text, icon) {
+    Swal.fire({
+        title,
+        text,
+        icon,
+    })
+    location.reload(),
+        $('#modalFormConfiguracion').modal('hide');
+}
